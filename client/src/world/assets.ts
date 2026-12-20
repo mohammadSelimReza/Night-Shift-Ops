@@ -28,5 +28,9 @@ export async function loadCharacter(url: string): Promise<{ root: THREE.Object3D
   return { root, clips: gltf.animations };
 }
 
-export const TOWN = (name: string) => `/assets/kaykit/town/${name}.gltf`;
-export const CHARACTER = (name: string) => `/assets/kaykit/characters/${name}.glb`;
+/** Optimized copies made by scripts/optimize-assets.mjs (same file names as the raw packs). */
+export const ASSET_ROOT = "/assets/opt";
+export const VILLAGE = (name: string) => `${ASSET_ROOT}/village/${name}.gltf`;
+export const PROP = (name: string) => `${ASSET_ROOT}/props/${name}.gltf`;
+export const TOWN = (name: string) => `${ASSET_ROOT}/kaykit/town/${name}.gltf`;
+export const CHARACTER = (name: string) => `${ASSET_ROOT}/kaykit/characters/${name}.glb`;

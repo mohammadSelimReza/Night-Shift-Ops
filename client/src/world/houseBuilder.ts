@@ -1,5 +1,5 @@
 import * as THREE from "three";
-import { loadModel } from "./assets";
+import { loadModel, VILLAGE } from "./assets";
 
 export const CELL = 2;
 export const STOREY = 3.12;
@@ -13,10 +13,9 @@ export interface HouseSpec {
   chimney?: boolean;
 }
 
-const piece = (name: string) => `/assets/village/${name}.gltf`;
 
 async function add(group: THREE.Group, name: string, x: number, y: number, z: number, rotY: number) {
-  const m = await loadModel(piece(name));
+  const m = await loadModel(VILLAGE(name));
   m.position.set(x, y, z);
   m.rotation.y = rotY;
   group.add(m);

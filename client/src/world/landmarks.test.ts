@@ -4,9 +4,10 @@ import { CELL, STOREY, infillFor, roofFor, signBoardSize, wallSlots } from "./bu
 import { LANDMARK_IDS, LANDMARK_SPECS, buildLandmark, landmarkHeight, landmarkLayout, type LandmarkId } from "./landmarks";
 
 // glTF loading needs a browser; every kit piece becomes an empty stand-in with one glass-named mesh.
-vi.mock("./assets", async () => {
+vi.mock("./assets", async (importOriginal) => {
   const THREE = await import("three");
   return {
+    ...(await importOriginal<typeof import("./assets")>()),
     loadModel: async (url: string) => {
       const root = new THREE.Group();
       root.name = url;

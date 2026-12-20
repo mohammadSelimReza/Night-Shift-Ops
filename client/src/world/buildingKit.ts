@@ -1,5 +1,5 @@
 import * as THREE from "three";
-import { loadModel } from "./assets";
+import { loadModel, PROP, VILLAGE } from "./assets";
 import { CELL, STOREY } from "./houseBuilder";
 
 export { CELL, STOREY };
@@ -11,8 +11,6 @@ export interface WallSlot { floor: number; side: Side; index: number; count: num
 export interface RoofFit { name: string; rotY: number; gable: string | null; span: number; length: number }
 export interface Infill { name: string; dx: number }
 
-const VILLAGE = (name: string) => `/assets/village/${name}.gltf`;
-const PROPS = (name: string) => `/assets/props/${name}.gltf`;
 const ROOFS = new Set(["4x4", "4x6", "4x8", "6x6", "6x8", "6x10", "6x12", "6x14", "8x8", "8x10", "8x12"]);
 const GABLES = new Set([4, 6, 8]);
 /** Door leaves are hinged at their left edge; this shifts one into the middle of a door wall. */
@@ -89,13 +87,13 @@ async function addPiece(group: THREE.Object3D, url: string, at: At, rotY: number
   return piece;
 }
 
-/** A Medieval Village MegaKit piece (`/assets/village`). */
+/** A Medieval Village MegaKit piece. */
 export const addKit = (group: THREE.Object3D, name: string, at: At, rotY = 0, scale: number | At = 1) =>
   addPiece(group, VILLAGE(name), at, rotY, scale);
 
-/** A Fantasy Props piece (`/assets/props`). */
+/** A Fantasy Props piece. */
 export const addProp = (group: THREE.Object3D, name: string, at: At, rotY = 0, scale: number | At = 1) =>
-  addPiece(group, PROPS(name), at, rotY, scale);
+  addPiece(group, PROP(name), at, rotY, scale);
 
 /** Rotates a local offset (dx, dz) by rotY, matching Object3D.rotation.y. */
 export function turn(dx: number, dz: number, rotY: number): [number, number] {
