@@ -37,7 +37,22 @@ const ZOOM_RATE = 9;
 const UP = new THREE.Vector3(0, 1, 0);
 /** One 100 px wheel notch changes the distance by about 16 %. */
 const ZOOM_PER_PX = 0.0015;
+/** Right-drag sensitivity: radians per pixel for yaw and pitch. */
+const TURN_PER_PX = 0.006;
+const TILT_PER_PX = 0.004;
+const PITCH_RATE = 9;
+const YAW_RATE = 8;
+/** Comfort cap: just under 5° per frame at 60 fps. */
+const MAX_YAW_SPEED = (4.9 * Math.PI) / 180 * 60;
+const PX_PER_LINE = 100 / 3;
+const PX_PER_PAGE = 800;
+const RIGHT_BUTTON = 2;
 const { clamp, degToRad } = THREE.MathUtils;
+
+const wrapAngle = (a: number): number => {
+  const w = Math.atan2(Math.sin(a), Math.cos(a));
+  return w >= Math.PI ? w - 2 * Math.PI : w;
+};
 
 /** Frame-rate independent exponential approach of `current` toward `target`; `lambda` is the rate per second. */
 export function damp(current: number, target: number, lambda: number, dt: number): number {
@@ -77,6 +92,9 @@ export function createRpgCamera(aspect: number, opts: Partial<RpgCameraOptions> 
     follow(target, dt) {
       focus.set(damp(focus.x, target.x, FOLLOW_RATE, dt), damp(focus.y, target.y, FOLLOW_RATE, dt), damp(focus.z, target.z, FOLLOW_RATE, dt));
       now.distance = Math.exp(damp(Math.log(now.distance), Math.log(goal.distance), ZOOM_RATE, dt));
+      now.pitch = damp(now.pitch, goal.pitch, PITCH_RATE, dt);
+      const maxStep = MAX_YAW_SPEED * Math.max(dt, 0);
+      now.yaw += clamp(damp(now.yaw, goal.yaw, YAW_RATE, dt) - now.yaw, -maxStep, maxStep);
       place();
     },
     snap(target) {
@@ -84,10 +102,64 @@ export function createRpgCamera(aspect: number, opts: Partial<RpgCameraOptions> 
       Object.assign(now, goal);
       place();
     },
-    yaw: () => now.yaw,
+    yaw: () => wrapAngle(now.yaw),
     distance: () => now.distance,
-    reset() {},
-    attach: () => () => {},
+    reset() {
+      goal.yaw = now.yaw - wrapAngle(now.yaw);
+      goal.pitch = home.pitch;
+      goal.distance = home.distance;
+    },
+    attach(dom) {
+      const doc = dom.ownerDocument ?? document;
+      const abort = new AbortController();
+      const on = { signal: abort.signal };
+      let drag: { id: number; x: number; y: number } | null = null;
+      let menuPending = false;
+
+      const endDrag = () => {
+        if (drag && dom.hasPointerCapture?.(drag.id)) dom.releasePointerCapture(drag.id);
+        drag = null;
+      };
+      dom.addEventListener("wheel", (e) => {
+        const w = e as WheelEvent;
+        e.preventDefault();
+        const px = w.deltaY * (w.deltaMode === 1 ? PX_PER_LINE : w.deltaMode === 2 ? PX_PER_PAGE : 1);
+        goal.distance = zoomDistance(goal.distance, px, o.minDistance, o.maxDistance);
+      }, { ...on, passive: false });
+      dom.addEventListener("pointerdown", (e) => {
+        const p = e as PointerEvent;
+        if (p.button !== RIGHT_BUTTON) return;
+        e.preventDefault();
+        menuPending = true;
+        drag = { id: p.pointerId, x: p.clientX, y: p.clientY };
+        dom.setPointerCapture(p.pointerId);
+      }, on);
+      dom.addEventListener("pointermove", (e) => {
+        const p = e as PointerEvent;
+        if (!drag || p.pointerId !== drag.id) return;
+        if ((p.buttons & RIGHT_BUTTON) === 0) return endDrag();
+        goal.yaw -= (p.clientX - drag.x) * TURN_PER_PX;
+        goal.pitch = clamp(goal.pitch + (p.clientY - drag.y) * TILT_PER_PX, degToRad(o.minPitch), degToRad(o.maxPitch));
+        drag.x = p.clientX;
+        drag.y = p.clientY;
+      }, on);
+      dom.addEventListener("pointerup", (e) => { if (drag && (e as PointerEvent).pointerId === drag.id) endDrag(); }, on);
+      dom.addEventListener("pointercancel", endDrag, on);
+      dom.addEventListener("contextmenu", (e) => e.preventDefault(), on);
+      // The menu of a right-drag released over the HUD fires elsewhere; swallow only that one.
+      doc.addEventListener("pointerdown", () => { menuPending = false; }, { ...on, capture: true });
+      doc.addEventListener("contextmenu", (e) => {
+        if (!menuPending) return;
+        menuPending = false;
+        e.preventDefault();
+      }, { ...on, capture: true });
+
+      return () => {
+        endDrag();
+        menuPending = false;
+        abort.abort();
+      };
+    },
     setAspect(a) {
       camera.aspect = a;
       camera.updateProjectionMatrix();

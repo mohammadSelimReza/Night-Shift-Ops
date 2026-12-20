@@ -18,7 +18,7 @@ Unit tests: 227/248 pass (`npx vitest run client`). Typecheck errors only in the
 | Ambient (cloth sway, flicker) | world/ambient.ts | tests written; impl in progress |
 | Quest markers + click ring | world/markers.ts | done (screenshots in .superpowers/agents) |
 | Sky + terrain | world/scatter.ts (done), sky.ts, terrain.ts | sky/terrain not finished |
-| Landmarks (7 buildings) | world/buildingKit.ts, landmarks.test.ts | kit done; landmarks.ts NOT written |
+| Landmarks (7 buildings) | world/buildingKit.ts, landmarks.ts | DONE (33 tests, demo-landmarks.html) |
 | Villagers | world/villagers.ts | logic done; demo pending |
 | Audio ambience | audio/ambience.ts | distanceGain done; createAmbience not implemented (tests red) |
 | Asset optimizer | scripts/optimize-assets.mjs → client/public/assets/opt (37 MB from 91 MB) | done; switch base path to /assets/opt/... |
