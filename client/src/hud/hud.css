@@ -70,3 +70,5 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .term-host .xterm-viewport, .term-host .xterm-screen { background: transparent !important; }
 #world { position: fixed; inset: 0; width: 100vw; height: 100vh; display: block; }
 .talk-prompt { position: fixed; display: none; transform: translate(-50%, -100%); padding: 6px 12px; border-radius: 8px; background: var(--panel); border: 1px solid var(--gold); color: var(--gold); font-weight: 600; pointer-events: none; }
+.tracker.complete { border-color: var(--gold); }
+.tracker.complete .eyebrow { color: var(--gold); }

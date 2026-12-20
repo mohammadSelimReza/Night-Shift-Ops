@@ -7,10 +7,11 @@ HERE=$(cd "$(dirname "$0")/.." && pwd)
 IMG=dq-sandbox:dev
 NAME=dq-test-$Q-$$
 docker build -q -t "$IMG" "$HERE" >/dev/null || { echo "FAIL $Q: image build failed"; exit 1; }
-docker run -d --name "$NAME" --network none --memory 1g --pids-limit 256 "$IMG" >/dev/null || exit 1
+docker run -d --name "$NAME" --hostname linux-town --network none --memory 1g --pids-limit 256 "$IMG" >/dev/null || exit 1
 trap 'docker rm -f "$NAME" >/dev/null 2>&1' EXIT
 for _ in $(seq 1 30); do docker exec "$NAME" test -f /var/lib/dq/world-ready && break; sleep 0.5; done
 docker exec "$NAME" test -f /var/lib/dq/world-ready || { echo "FAIL $Q: world-ready marker missing"; exit 1; }
+docker exec "$NAME" getent hosts linux-town >/dev/null || { echo "FAIL $Q: hostname linux-town does not resolve (sudo will warn)"; exit 1; }
 docker exec "$NAME" bash "/opt/quest/$Q/setup.sh" || { echo "FAIL $Q: setup.sh failed"; exit 1; }
 checks=$(docker exec "$NAME" bash -c "ls /opt/quest/$Q/checks/*.sh") || { echo "FAIL $Q: no checks"; exit 1; }
 total=0 freshfail=0 solvedpass=0

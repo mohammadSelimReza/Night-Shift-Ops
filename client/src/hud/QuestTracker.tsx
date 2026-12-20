@@ -1,13 +1,14 @@
 import type { GameView } from "../store/gameStore";
 
 export function QuestTracker({ view }: { view: GameView }) {
-  const entry = Object.entries(view.save.quests).find(([, p]) => p.status === "active" || p.status === "teaching");
-  const quest = entry && view.quests.find((q) => q.id === entry[0]);
+  const current = Object.entries(view.save.quests).find(([, p]) => p.status === "active" || p.status === "teaching")?.[0];
+  const quest = view.quests.find((q) => q.id === (current ?? view.justCompleted));
   if (!quest) return null;
+  const complete = view.save.quests[quest.id]?.status === "done";
   const done = view.objectives[quest.id] ?? {};
   return (
-    <aside className="panel tracker">
-      <p className="eyebrow">{quest.giver.name}</p>
+    <aside className={`panel tracker ${complete ? "complete" : ""}`}>
+      <p className="eyebrow">{complete ? "Quest complete ✔" : quest.giver.name}</p>
       <h3>{quest.title}</h3>
       <ul>
         {quest.objectives.map((o) => (

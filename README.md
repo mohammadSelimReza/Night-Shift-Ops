@@ -1,0 +1,37 @@
+# DevOps Quest
+
+A Torchlight-style RPG for learning DevOps. NPCs teach a concept, you solve the quest in a **real Linux terminal**, objectives tick live, and the town reacts.
+
+Region 1, **Linux Town**, is in progress. This slice has the Town Hall quest (users & groups).
+
+## Play
+
+```bash
+npm install
+npm run play        # builds the sandbox image + client, opens http://localhost:7200
+```
+
+Needs Docker running. Controls: click or WASD to move · **E** talk · **T** terminal · **H** or click Pip for a hint · **Shift+Esc** close terminal.
+
+## AI hints (optional)
+
+Copy `.env.example` to `.env` and set `AI_API_KEY`. With no key, Pip uses scripted hints. AI never decides pass/fail; check scripts do.
+
+## Reset
+
+```bash
+rm -f data/save.json && docker rm -f dq-player
+```
+
+## Develop
+
+| Command | What |
+|---|---|
+| `npm test` | unit + integration tests (Docker tests skip if Docker is off) |
+| `npm run sandbox:test` | every Town Hall check fails fresh and passes after the reference solution |
+| `npm run e2e` | full playthrough in headless Chromium (own port, save and container) |
+| `npm run dev` | server with reload + Vite on 127.0.0.1:7201 |
+
+Layout: `shared/` types · `server/` game server · `client/` 3D world + HUD · `content/` quests (YAML) · `sandbox/` the player's Linux machine and quest checks · `docs/` design and plans.
+
+Assets: KayKit by Kay Lousberg (CC0) — see `client/public/assets/LICENSES.md`.

@@ -20,8 +20,8 @@ export function Hud({ store }: { store: GameStoreApi }) {
       if (e.key.toLowerCase() === "t") { e.preventDefault(); store.setTerminalOpen(!s.terminalOpen); }
       if (e.key.toLowerCase() === "h") store.requestHint();
     };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    window.addEventListener("keydown", onKey, true);
+    return () => window.removeEventListener("keydown", onKey, true);
   }, [store]);
 
   return (

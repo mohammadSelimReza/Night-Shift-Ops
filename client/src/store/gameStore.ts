@@ -17,6 +17,7 @@ export interface GameView {
   lastEvent?: ServerMsg;
   dialogue: DialogueState | null;
   terminalOpen: boolean;
+  justCompleted?: string;
   toasts: Toast[];
 }
 
@@ -77,7 +78,7 @@ export function createGameStore(client: GameClient): GameStoreApi {
       }
       case "questComplete":
         sfx.complete();
-        set({ save: withProgress(m.questId, { status: "done" }, state.save.xp + m.xpGained) });
+        set({ save: withProgress(m.questId, { status: "done" }, state.save.xp + m.xpGained), justCompleted: m.questId });
         toast(`+${m.xpGained} XP — ${quest(m.questId)?.title ?? "Quest"} complete`, "xp", 5000);
         toast(m.clue, "clue", 12000);
         break;
@@ -102,7 +103,7 @@ export function createGameStore(client: GameClient): GameStoreApi {
       const status = progress(q.id).status;
       if (status === "available" || status === "teaching") {
         client.send({ t: "startQuest", questId: q.id });
-        set({ dialogue: startDialogue(q.id, q.teach), save: withProgress(q.id, { status: "teaching" }) });
+        set({ dialogue: startDialogue(q.id, q.teach), save: withProgress(q.id, { status: "teaching" }), justCompleted: undefined });
         sfx.blip();
       } else if (status === "active") set({ terminalOpen: true });
       else toast(`${q.giver.name}: Thank you, Keeper. The town is safer.`, "info");
