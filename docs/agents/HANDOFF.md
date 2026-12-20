@@ -44,3 +44,12 @@ Raw Quaternius packs are git-ignored (client/public/assets/village, props). Sour
   start time under heavier rendering (maybe raise timeout or open terminal after world ready).
 - Next: Hud.tsx integration (PlayerBadge, Minimap via world.minimap, new panels, fonts.css, remove old hud.css rules,
   side-tab + Inter cleanup), then audio/settings/sky check, screenshot tour, unit+e2e green, merge to main, deploy.
+
+## Status 2026-12-20 (end): MERGED to main d191edf and DEPLOYED to quest.selimreza.cloud
+All tests green (328 unit/integration, sandbox, 2 e2e). New town + RPG HUD + audio + RPG camera live.
+Remaining polish (not started or partial): water shader (fountain uses simple animated material), ambient.ts (banner sway,
+lantern flicker), terrain.ts (grass/flower/rock scatter; scatter.ts ready), Three wrappers for particles.ts (smoke at
+landmark.smoke points, fireflies), minimap place icons (verify visible), NPC portraits art (ChatGPT, /assets/portraits/<id>.png),
+remove demo pages + spike before release, code-split the 1.4 MB bundle, real characters (HF token → TRELLIS → Mixamo).
+User's own Chrome showed a black canvas once (headless renders fine); post-FX now falls back to plain rendering on error —
+if it recurs, get the F12 console output.
