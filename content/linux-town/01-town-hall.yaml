@@ -1,0 +1,55 @@
+id: town-hall
+region: linux-town
+title: New Faces in Town
+giver: { id: mayor, name: Mayor Odessa }
+building: town-hall
+
+teach:
+  - speaker: Mayor Odessa
+    text: |-
+      Keeper! Three engineers arrive tonight and none of them can get in.
+      On a Linux machine, every person is a user account.
+  - speaker: Mayor Odessa
+    text: |-
+      Every account is one line in /etc/passwd: seven fields split by colons.
+      Hover each field to see what it holds.
+    visual: passwd-line
+  - speaker: Mayor Odessa
+    text: The second field only says "x". So where is the password really kept?
+    choice:
+      prompt: Where does Linux store password hashes?
+      options:
+        - { text: /etc/shadow, correct: true, feedback: "Right. /etc/shadow is readable only by root, so hashes stay private." }
+        - { text: /etc/passwd, correct: false, feedback: "Everyone can read /etc/passwd, so it only holds an x placeholder." }
+        - { text: /home/<user>/.password, correct: false, feedback: "No such file. Hashes live in one root-only file." }
+  - speaker: Mayor Odessa
+    text: |-
+      Groups bundle users. Each user has one primary group (the GID in /etc/passwd)
+      and any number of extra groups, listed in /etc/group.
+    visual: group-line
+  - speaker: Mayor Odessa
+    text: |-
+      useradd is bare: no home folder unless -m, default shell unless -s.
+      -G adds extra groups, -u picks the UID, -c sets the full name.
+    choice:
+      prompt: You run "useradd sam". What does sam NOT get?
+      options:
+        - { text: A home folder, correct: true, feedback: "Exactly. Without -m there is no /home/sam." }
+        - { text: A UID, correct: false, feedback: "Every account gets a UID automatically." }
+        - { text: A line in /etc/passwd, correct: false, feedback: "That line is the account itself; it is always written." }
+
+objectives:
+  - { id: groups, label: "Create group devs, and group ops with GID 2000" }
+  - { id: aria-bram, label: "aria and bram: home folder, bash, in devs" }
+  - { id: chen, label: "chen: UID 1500, full name Chen Wei, in ops, home folder, bash" }
+  - { id: passwords, label: "Give aria, bram and chen a password" }
+
+hints:
+  - "Start with the groups. Which command creates a group, and which flag sets its GID?"
+  - "groupadd --help and useradd --help list every flag you need: look at -g, -m, -s, -G, -u, -c. Passwords: sudo passwd <user>."
+  - "Example for a different hire: sudo groupadd support && sudo useradd -m -s /bin/bash -G support -c \"Dana Ray\" dana && sudo passwd dana"
+  - "sudo groupadd devs; sudo groupadd -g 2000 ops; sudo useradd -m -s /bin/bash -G devs aria (same for bram); sudo useradd -m -s /bin/bash -u 1500 -c \"Chen Wei\" -G ops chen; then sudo passwd for each."
+
+rewards: { xp: 100 }
+revealCostXp: 20
+clue: "While you were in /etc/passwd, did you count the accounts? One of them was never approved by the town."
