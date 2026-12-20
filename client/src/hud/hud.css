@@ -15,3 +15,4 @@ button { font: inherit; color: inherit; cursor: pointer; }
   background: rgba(42, 29, 20, 0.92); border: 1px solid var(--gold); color: var(--gold);
   font-family: var(--font-display); font-weight: 600; pointer-events: none;
 }
+.world-fade { position: fixed; inset: 0; background: #05070c; opacity: 0; pointer-events: none; transition: opacity 350ms ease; z-index: 50; }

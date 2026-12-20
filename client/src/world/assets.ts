@@ -5,6 +5,9 @@ import { clone as cloneSkinned } from "three/examples/jsm/utils/SkeletonUtils.js
 const loader = new GLTFLoader();
 const cache = new Map<string, Promise<GLTF>>();
 
+/** Drops cached models so a world that was left can be garbage-collected. */
+export const clearModelCache = (): void => cache.clear();
+
 const load = (url: string) => {
   if (!cache.has(url)) cache.set(url, loader.loadAsync(url));
   return cache.get(url)!;

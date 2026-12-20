@@ -76,7 +76,7 @@ function wallFor(s: LandmarkSpec) {
   };
 }
 
-interface Extras { smoke: THREE.Vector3[]; lanterns: THREE.Vector3[] }
+interface Extras { smoke: THREE.Vector3[]; lanterns: THREE.Vector3[]; label?: string }
 type Decorate = (g: THREE.Group, s: LandmarkSpec, x: Extras) => Promise<void>;
 
 const front = (s: LandmarkSpec, out = 0.6): number => (s.depth * CELL) / 2 + out;
@@ -92,11 +92,11 @@ const DECOR: Record<LandmarkId, Decorate> = {
     await addBalcony(g, [0, s.base + STOREY, front(s, 0)], 3);
     for (const side of [-1, 1]) await addBanner(g, [side * (w / 2 - 1.2), s.base + STOREY * 0.95, front(s, 0.15)]);
     await doorLanterns(g, s, x);
-    addSign(g, "Town Hall", [0, s.base + STOREY * 1.85, front(s, 1.1)]);
+    addSign(g, x.label ?? "Town Hall", [0, s.base + STOREY * 1.85, front(s, 1.1)]);
   },
   "welcome-inn": async (g, s, x) => {
     await doorLanterns(g, s, x);
-    addSign(g, "Welcome Inn", [doorX(s) + 2.2, 2.7, front(s, 0.7)]);
+    addSign(g, x.label ?? "Welcome Inn", [doorX(s) + 2.2, 2.7, front(s, 0.7)]);
     await Promise.all([
       addProp(g, "Barrel", [-2.2, 0, front(s, 1)]), addProp(g, "Barrel_Apples", [-1.4, 0, front(s, 1.3)]),
       addProp(g, "Bench", [2.4, 0, front(s, 1.2)]),
@@ -104,7 +104,7 @@ const DECOR: Record<LandmarkId, Decorate> = {
   },
   "records-office": async (g, s, x) => {
     x.lanterns.push(await addLantern(g, [doorX(s) + 1.25, 2.3, front(s, 0.1)]));
-    addSign(g, "Records Office", [doorX(s) - 2.2, 2.7, front(s, 0.7)]);
+    addSign(g, x.label ?? "Records Office", [doorX(s) - 2.2, 2.7, front(s, 0.7)]);
     await addProp(g, "Stall_Empty", [-2, 0, front(s, 1.6)], Math.PI);
   },
   "keymakers-guild": async (g, s, x) => {
@@ -117,12 +117,12 @@ const DECOR: Record<LandmarkId, Decorate> = {
       addProp(g, "WeaponStand", [-2.4, 0, front(s, 0.8)]),
     ]);
     x.lanterns.push(await addLantern(g, [w / 2 - 0.4, 2.4, front(s, 0.1)]));
-    addSign(g, "Keymaker's Guild", [doorX(s) + 1.8, 2.8, front(s, 0.7)]);
+    addSign(g, x.label ?? "Keymaker's Guild", [doorX(s) + 1.8, 2.8, front(s, 0.7)]);
   },
   archives: async (g, s, x) => {
     await Promise.all([addKit(g, "Prop_Vine1", [-1.9, 0, front(s, 0)]), addKit(g, "Prop_Vine2", [1.9, STOREY, front(s, 0)])]);
     x.lanterns.push(await addLantern(g, [doorX(s) - 1.25, 2.3, front(s, 0.1)]));
-    addSign(g, "Archives", [doorX(s) + 1.5, 2.7, front(s, 0.7)]);
+    addSign(g, x.label ?? "Archives", [doorX(s) + 1.5, 2.7, front(s, 0.7)]);
   },
   "power-station": async (g, s, x) => {
     const w = s.width * CELL;
@@ -133,22 +133,23 @@ const DECOR: Record<LandmarkId, Decorate> = {
       addProp(g, "Crate_Wooden", [3.2, 0, front(s, 0.4)], -0.2),
     ]);
     x.lanterns.push(await addLantern(g, [doorX(s) - 1.25, 2.3, front(s, 0.1)]));
-    addSign(g, "Power Station", [doorX(s) + 2, 2.7, front(s, 0.7)]);
+    addSign(g, x.label ?? "Power Station", [doorX(s) + 2, 2.7, front(s, 0.7)]);
   },
   watchtower: async (g, s, x) => {
     const top = 3 * STOREY;
     await addBalcony(g, [0, top, front(s, 0)], 1);
     x.lanterns.push(await addLantern(g, [0, top + 2.2, front(s, 0.25)]));
     x.lanterns.push(await addLantern(g, [doorX(s) - 1.25, 2.3, front(s, 0.1)]));
-    addSign(g, "Watchtower", [doorX(s) + 1.5, 2.7, front(s, 0.7)]);
+    addSign(g, x.label ?? "Watchtower", [doorX(s) + 1.5, 2.7, front(s, 0.7)]);
   },
 };
 
-export async function buildLandmark(id: LandmarkId): Promise<Landmark> {
+/** `label` replaces the default sign text (e.g. a guild name). */
+export async function buildLandmark(id: LandmarkId, label?: string): Promise<Landmark> {
   const s = LANDMARK_SPECS[id];
   const object = new THREE.Group();
   object.name = id;
-  const extras: Extras = { smoke: [], lanterns: [] };
+  const extras: Extras = { smoke: [], lanterns: [], label };
   const shell = { floors: s.floors, wall: wallFor(s), base: s.base };
   if (s.base > 0) await addPlinth(object, s.width, s.depth, s.base, 0.3);
   if (s.tower) await buildTower(object, shell);
@@ -160,7 +161,7 @@ export async function buildLandmark(id: LandmarkId): Promise<Landmark> {
   const glow = windowGlow();
   lightWindows(object, glow);
   object.userData.windowGlow = glow;
-  return { object, ...landmarkLayout(id), ...extras };
+  return { object, ...landmarkLayout(id), smoke: extras.smoke, lanterns: extras.lanterns };
 }
 
 export type { At };

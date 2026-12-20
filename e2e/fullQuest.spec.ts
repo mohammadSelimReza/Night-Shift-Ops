@@ -42,7 +42,7 @@ test("Town Hall: talk, learn, solve in the real terminal, town lights up", async
 
   await expect(page.locator(".tracker li.done")).toHaveCount(4, { timeout: 15_000 });
   await expect(page.locator(".toast.xp")).toContainText("complete");
-  await expect.poll(() => page.evaluate(() => (window as any).__dq.isLit("town-hall"))).toBe(true);
+  await expect.poll(() => page.evaluate(() => (window as any).__dq.isLit("users-groups"))).toBe(true);
   await expect(page.locator(".xterm-rows")).not.toContainText("unable to resolve host");
   await page.keyboard.press("Shift+Escape");
   await expect(page.getByTestId("terminal")).toBeHidden();
