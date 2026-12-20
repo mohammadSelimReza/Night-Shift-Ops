@@ -68,3 +68,5 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .banner.error { background: #2a1414; border-color: var(--red); }
 .banner button { padding: 4px 12px; border-radius: 6px; border: 1px solid var(--line); background: #111827; }
 .term-host .xterm-viewport, .term-host .xterm-screen { background: transparent !important; }
+#world { position: fixed; inset: 0; width: 100vw; height: 100vh; display: block; }
+.talk-prompt { position: fixed; display: none; transform: translate(-50%, -100%); padding: 6px 12px; border-radius: 8px; background: var(--panel); border: 1px solid var(--gold); color: var(--gold); font-weight: 600; pointer-events: none; }
