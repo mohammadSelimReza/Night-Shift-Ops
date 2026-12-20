@@ -21,6 +21,10 @@ test("the town renders with HUD, game socket and terminal", async ({ page }) => 
   const before = await page.evaluate(() => (window as any).__dq.character());
   await page.keyboard.press("c");
   await expect.poll(() => page.evaluate(() => (window as any).__dq.character())).not.toBe(before);
+  await page.keyboard.press("j");
+  await expect(page.locator(".journal")).toContainText("System Administration");
+  await page.keyboard.press("Escape");
+  await expect(page.locator(".journal")).toBeHidden();
   await page.keyboard.press("t");
   await expect(page.locator(".xterm-rows")).toContainText("player@linux-town", { timeout: 15_000 });
   await page.screenshot({ path: "e2e/screenshots/town.png" });

@@ -5,6 +5,7 @@ import type { MinimapSource } from "./minimapSource";
 import { Copyright } from "./Copyright";
 import { DialogueBox } from "./DialogueBox";
 import { HintPanel } from "./HintPanel";
+import { Journal } from "./Journal";
 import { KeysHint } from "./KeysHint";
 import { LoadingScreen } from "./LoadingScreen";
 import { MachineBanner } from "./MachineBanner";
@@ -26,6 +27,7 @@ export interface HudProps { store: GameStoreApi; minimap: MinimapSource | null; 
 export function Hud({ store, minimap, loading }: HudProps) {
   const view = useGameStore(store);
   const [settingsOpen, setSettingsOpen] = useState(false);
+  const [journalOpen, setJournalOpen] = useState(false);
   const [quality, setQuality] = useState<Quality>(loadQuality);
   const [volume, setVolume] = useState(readVolume);
 
@@ -33,14 +35,16 @@ export function Hud({ store, minimap, loading }: HudProps) {
     const onKey = (e: KeyboardEvent) => {
       const s = store.getState();
       if (e.key === "Escape" && s.dialogue) { store.closeDialogue(); return; }
+      if (e.key === "Escape" && journalOpen) { setJournalOpen(false); return; }
       if (e.key === "Escape" && (e.shiftKey || !typingInTerminal())) store.setTerminalOpen(false);
       if (typingInTerminal() || s.dialogue || settingsOpen) return;
       if (e.key.toLowerCase() === "t") { e.preventDefault(); store.setTerminalOpen(!s.terminalOpen); }
       if (e.key.toLowerCase() === "h") store.toggleHints();
+      if (e.key.toLowerCase() === "j") setJournalOpen((o) => !o);
     };
     window.addEventListener("keydown", onKey, true);
     return () => window.removeEventListener("keydown", onKey, true);
-  }, [store, settingsOpen]);
+  }, [store, settingsOpen, journalOpen]);
 
   const changeQuality = (q: Quality) => {
     setQuality(q);
@@ -66,6 +70,7 @@ export function Hud({ store, minimap, loading }: HudProps) {
       <Toasts toasts={view.toasts} />
       <KeysHint hidden={view.dialogue !== null || view.terminalOpen} />
       <Copyright />
+      <Journal view={view} open={journalOpen} onClose={() => setJournalOpen(false)} />
       <SettingsModal open={settingsOpen} onClose={() => setSettingsOpen(false)} quality={quality} onQuality={changeQuality} volume={volume} onVolume={changeVolume} />
       <LoadingScreen progress={loading.progress} done={loading.done} />
     </div>

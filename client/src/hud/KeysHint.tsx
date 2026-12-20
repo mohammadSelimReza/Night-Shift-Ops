@@ -3,7 +3,7 @@ import "./fonts.css";
 import "./keys.css";
 
 const KEYS = [
-  ["E", "talk"], ["T", "terminal"], ["H", "hints"], ["Space", "jump"],
+  ["E", "talk"], ["T", "terminal"], ["H", "hints"], ["J", "journal"], ["Space", "jump"],
   ["C", "character"], ["Wheel", "zoom"], ["Right-drag", "rotate"],
 ] as const;
 
