@@ -32,6 +32,7 @@ export function Hud({ store, minimap, loading }: HudProps) {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       const s = store.getState();
+      if (e.key === "Escape" && s.dialogue) { store.closeDialogue(); return; }
       if (e.key === "Escape" && (e.shiftKey || !typingInTerminal())) store.setTerminalOpen(false);
       if (typingInTerminal() || s.dialogue || settingsOpen) return;
       if (e.key.toLowerCase() === "t") { e.preventDefault(); store.setTerminalOpen(!s.terminalOpen); }

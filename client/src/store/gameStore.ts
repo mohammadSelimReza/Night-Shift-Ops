@@ -32,6 +32,7 @@ export interface GameStoreApi {
   toggleHints(): void;
   cycleHint(delta: number): void;
   dialogue(action: DialogueAction): void;
+  closeDialogue(): void;
   setTerminalOpen(open: boolean): void;
   restoreMachine(): void;
 }
@@ -141,6 +142,7 @@ export function createGameStore(client: GameClient): GameStoreApi {
       client.send({ t: "teachDone", questId: next.questId });
       set({ dialogue: null, terminalOpen: true, save: withProgress(next.questId, { status: "active" }) });
     },
+    closeDialogue: () => set({ dialogue: null }),
     setTerminalOpen: (open) => set({ terminalOpen: open }),
     restoreMachine: () => client.send({ t: "restoreMachine" }),
   };

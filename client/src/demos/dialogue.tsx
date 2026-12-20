@@ -49,6 +49,7 @@ function createDemoStore(): GameStoreApi {
   const noop = () => {};
   return {
     getState: () => view,
+    closeDialogue: noop,
     subscribe: (cb) => {
       listeners.add(cb);
       return () => listeners.delete(cb);

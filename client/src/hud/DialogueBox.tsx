@@ -24,6 +24,7 @@ export function DialogueBox({ store, d }: { store: GameStoreApi; d: DialogueStat
 
   return (
     <section className="panel dialogue" aria-live="polite">
+      <button className="dialogue-close" onClick={() => store.closeDialogue()} aria-label="Close conversation (Esc)" title="Close (Esc)">✕</button>
       <FrameCorners />
       <div className="dlg-medallion">
         <Portrait id={portraitId(beat.speaker)} name={beat.speaker} size={96} />
