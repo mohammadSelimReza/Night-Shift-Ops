@@ -1,13 +1,12 @@
 import * as THREE from "three";
-import type { Character } from "./character";
 
 const SPEED = 5;
 const RADIUS = 0.5;
 const BOUNDS = 30;
 
-/** Moves a character by click target or keyboard direction, sliding around obstacles. */
-export function createMover(character: Character, obstacles: THREE.Box3[]) {
-  const pos = character.root.position;
+/** Moves a body by click target or keyboard direction, sliding around obstacles. Returns whether it moved. */
+export function createMover(body: THREE.Object3D, obstacles: THREE.Box3[]) {
+  const pos = body.position;
   let target: THREE.Vector3 | null = null;
 
   const blocked = (p: THREE.Vector3) =>
@@ -25,7 +24,7 @@ export function createMover(character: Character, obstacles: THREE.Box3[]) {
   return {
     moveTo(point: THREE.Vector3) { target = point.clone().setY(0); },
     stop() { target = null; },
-    update(dt: number, keyDir: THREE.Vector3, frozen: boolean) {
+    update(dt: number, keyDir: THREE.Vector3, frozen: boolean): boolean {
       let dir = new THREE.Vector3();
       if (!frozen && keyDir.lengthSq() > 0) { dir = keyDir.clone().normalize(); target = null; }
       else if (!frozen && target) {
@@ -34,9 +33,8 @@ export function createMover(character: Character, obstacles: THREE.Box3[]) {
       }
       const moving = dir.lengthSq() > 0 && tryMove(dir.clone().multiplyScalar(SPEED * dt));
       if (!moving) target = null;
-      if (moving) character.root.rotation.y = Math.atan2(dir.x, dir.z);
-      character.play(moving ? "Walking_A" : "Idle");
-      character.update(dt);
+      if (moving) body.rotation.y = Math.atan2(dir.x, dir.z);
+      return moving;
     },
   };
 }

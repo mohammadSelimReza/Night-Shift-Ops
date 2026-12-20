@@ -14,6 +14,9 @@ export interface GameView {
   machine: "ready" | "restarting" | "error";
   machineMessage?: string;
   lastHint?: { level: number; text: string; source: "script" | "ai" };
+  hintOpen: boolean;
+  hintIndex: number;
+  aiHints: Record<string, Record<number, string>>;
   lastEvent?: ServerMsg;
   dialogue: DialogueState | null;
   terminalOpen: boolean;
@@ -26,6 +29,8 @@ export interface GameStoreApi {
   subscribe(cb: (s: GameView) => void): () => void;
   talkTo(npcId: string): void;
   requestHint(): void;
+  toggleHints(): void;
+  cycleHint(delta: number): void;
   dialogue(action: DialogueAction): void;
   setTerminalOpen(open: boolean): void;
   restoreMachine(): void;
@@ -36,7 +41,7 @@ let toastId = 0;
 export function createGameStore(client: GameClient): GameStoreApi {
   let state: GameView = {
     save: { xp: 0, quests: {} }, quests: [], objectives: {}, machine: "ready",
-    dialogue: null, terminalOpen: false, toasts: [],
+    dialogue: null, terminalOpen: false, toasts: [], hintOpen: false, hintIndex: 0, aiHints: {},
   };
   const listeners = new Set<(s: GameView) => void>();
   const set = (patch: Partial<GameView>) => {
@@ -82,9 +87,19 @@ export function createGameStore(client: GameClient): GameStoreApi {
         toast(`+${m.xpGained} XP — ${quest(m.questId)?.title ?? "Quest"} complete`, "xp", 5000);
         toast(m.clue, "clue", 12000);
         break;
-      case "hint":
-        set({ lastHint: { level: m.level, text: m.text, source: m.source } });
+      case "hint": {
+        const aiHints = m.source === "ai"
+          ? { ...state.aiHints, [m.questId]: { ...state.aiHints[m.questId], [m.level]: m.text } }
+          : state.aiHints;
+        set({
+          lastHint: { level: m.level, text: m.text, source: m.source },
+          aiHints,
+          hintOpen: true,
+          hintIndex: m.level - 1,
+          save: withProgress(m.questId, { hintLevel: m.level }),
+        });
         break;
+      }
       case "machine":
         set({ machine: m.state, machineMessage: m.message });
         break;
@@ -112,6 +127,12 @@ export function createGameStore(client: GameClient): GameStoreApi {
       const id = activeQuestId();
       if (id) client.send({ t: "hint", questId: id });
       else toast("Pip: nothing to hint at yet. Look for a glowing marker!", "info");
+    },
+    toggleHints: () => set({ hintOpen: !state.hintOpen }),
+    cycleHint(delta) {
+      const id = activeQuestId();
+      const unlocked = id ? progress(id).hintLevel : 0;
+      if (unlocked > 0) set({ hintIndex: (state.hintIndex + delta + unlocked) % unlocked });
     },
     dialogue(action) {
       if (!state.dialogue) return;

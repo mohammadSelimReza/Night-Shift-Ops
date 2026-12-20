@@ -10,16 +10,18 @@ export async function createCharacter(model: string) {
   const mixer = new THREE.AnimationMixer(root);
   let current: THREE.AnimationAction | null = null;
 
-  const play = (name: string, fade = 0.2) => {
+  const play = (name: string, { fade = 0.2, once = false } = {}) => {
     const clip = clips.find((c) => c.name === name);
     if (!clip) return;
     const next = mixer.clipAction(clip);
     if (next === current) return;
+    next.setLoop(once ? THREE.LoopOnce : THREE.LoopRepeat, Infinity);
+    next.clampWhenFinished = once;
     next.reset().fadeIn(fade).play();
     current?.fadeOut(fade);
     current = next;
   };
-  play("Idle", 0);
+  play("Idle", { fade: 0 });
 
   return { root, play, update: (dt: number) => mixer.update(dt) };
 }

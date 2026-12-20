@@ -73,3 +73,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .tracker.complete { border-color: var(--gold); }
 .tracker.complete .eyebrow { color: var(--gold); }
 .copyright { position: absolute; left: 16px; bottom: 6px; font-size: 13px; color: var(--muted); opacity: .7; pointer-events: none; }
+.pip-hint header { display: flex; align-items: center; gap: 8px; }
+.pip-hint header b { flex: 1; }
+.pip-hint header button { background: none; border: 1px solid var(--line); border-radius: 6px; padding: 0 8px; }
+.pip-hint .close { border: 0 !important; }
+.pip-hint .more { margin-top: 10px; padding: 6px 14px; border-radius: 8px; border: 1px solid var(--blue); background: #1b2c4a; }
