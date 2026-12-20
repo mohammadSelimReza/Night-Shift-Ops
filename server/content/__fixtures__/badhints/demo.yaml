@@ -1,0 +1,24 @@
+id: demo
+region: linux-town
+title: Demo quest
+giver: { id: mayor, name: Mayor Odessa }
+building: town-hall
+teach:
+  - speaker: Mayor Odessa
+    text: "Line one."
+    visual: passwd-line
+    choice:
+      prompt: Where is the hash?
+      options:
+        - { text: /etc/shadow, correct: true, feedback: Right. }
+        - { text: /etc/passwd, correct: false, feedback: Only an x lives there. }
+objectives:
+  - { id: one, label: First }
+  - { id: two, label: Second }
+hints:
+  - nudge
+  - hint
+  - example
+rewards: { xp: 100 }
+revealCostXp: 20
+clue: Someone is here who should not be.
