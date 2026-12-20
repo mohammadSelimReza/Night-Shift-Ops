@@ -11,7 +11,7 @@ Unit tests: 227/248 pass (`npx vitest run client`). Typecheck errors only in the
 | Minimap | hud/Minimap.tsx, minimapSource.ts, minimap.css | done; TODO font vars |
 | Hint/toasts/banner/terminal frame | hud/HintPanel, Toasts, MachineBanner, TerminalPanel, hint/toasts/banner.css | mostly done; KeysHint.tsx, Copyright.tsx, terminal.css not written |
 | Loading + settings | world/loadingProgress.ts, hud/LoadingScreen.tsx, loading.css | loading done; Settings.tsx/settings.css not written |
-| Camera | world/rpgCamera.ts | pure parts done; attach() (wheel/right-drag) failing tests |
+| Camera | world/rpgCamera.ts | DONE (40 tests) |
 | Post-FX | world/postfx.ts | tests green (16), demo pending |
 | Particles | world/particles.ts | smoke + fireflies done; embers in progress |
 | Fountain + water | world/fountain.ts, water.ts | arc math green; water shader in progress |
@@ -33,3 +33,14 @@ Raw Quaternius packs are git-ignored (client/public/assets/village, props). Sour
 3. Integrate into World.ts (layout.ts + landmarks + postfx + rpgCamera + effects + villagers + minimap source) and Hud.tsx; switch assets to /assets/opt.
 4. Keep e2e green (selectors listed in BRIEF tasks), run full tests, review, screenshot tour, deploy.
 5. Characters: HF token → TRELLIS from Resources/Four-view…png → Mixamo (Selim) → UAL clips.
+
+## Progress after takeover (2026-12-20, later)
+- DONE: landmarks.ts (33 tests), rpgCamera attach (40 tests), ASSET_ROOT → /assets/opt, npc.ts uses new quest markers,
+  townDressing.ts (grass, paving over layout PAVED, fountain, lamp posts, props, trees), World.ts rewritten:
+  landmarks at LANDMARK_SITES, postfx, sky.ts, villagers, click ring, celebration, rpgCamera (WASD camera-relative, R reset),
+  window glow dim→lit per quest, minimap source returned from createWorld (not yet passed to Hud).
+- e2e: fullQuest/slice — 1 passed, 1 failed: `.xterm-rows` never showed "player@linux-town" (blank terminal).
+  FIRST THING NEXT: run `npx playwright test --reporter=line`, find which spec, check terminal socket/first container
+  start time under heavier rendering (maybe raise timeout or open terminal after world ready).
+- Next: Hud.tsx integration (PlayerBadge, Minimap via world.minimap, new panels, fonts.css, remove old hud.css rules,
+  side-tab + Inter cleanup), then audio/settings/sky check, screenshot tour, unit+e2e green, merge to main, deploy.
