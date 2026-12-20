@@ -23,7 +23,7 @@
   align-items: stretch;
   gap: 0;
   padding: 12px;
-  font-family: "Inter", system-ui, sans-serif;
+  font-family: var(--font-body);
   font-size: 20px;
   color: var(--cream);
   border: 1px solid #060403;
@@ -110,7 +110,7 @@
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  font: 600 20px/1.2 "Cinzel", serif;
+  font: 600 20px/1.2 var(--font-display);
   letter-spacing: 0.06em;
   color: var(--gold);
   text-shadow: 0 1px 1px rgba(0, 0, 0, 0.85);
@@ -174,7 +174,7 @@
   margin: 8px 0 0;
   padding: 11px 16px;
   text-align: left;
-  font: 400 19px/1.35 "Inter", system-ui, sans-serif;
+  font: 400 19px/1.35 var(--font-body);
   color: var(--cream);
   background: linear-gradient(180deg, rgba(24, 17, 11, 0.92), rgba(14, 10, 7, 0.92));
   border: 1px solid #4b515b;
@@ -197,7 +197,7 @@
   outline: none;
   border-color: var(--gold);
   background: linear-gradient(180deg, rgba(80, 56, 38, 0.6), rgba(42, 29, 20, 0.6));
-  box-shadow: inset 3px 0 0 var(--gold), inset 0 0 0 1px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(232, 184, 90, 0.18);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(232, 184, 90, 0.18);
 }
 .panel.dialogue .option:hover:not(:disabled)::before,
 .panel.dialogue .option:focus-visible::before { background: var(--gold); }
@@ -207,7 +207,7 @@
 .panel.dialogue .option.wrong {
   border-color: var(--state);
   background: linear-gradient(180deg, color-mix(in srgb, var(--state) 14%, #140e09), color-mix(in srgb, var(--state) 8%, #0e0a07));
-  box-shadow: inset 3px 0 0 var(--state), inset 0 0 0 1px rgba(0, 0, 0, 0.55);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.55); border-color: var(--state);
 }
 .panel.dialogue .option.right { --state: var(--good); --icon: var(--dlg-check); }
 .panel.dialogue .option.wrong { --state: var(--bad); --icon: var(--dlg-cross); }
@@ -230,8 +230,8 @@
   padding: 9px 14px;
   font-size: 18px;
   line-height: 1.45;
-  border-left: 3px solid currentColor;
-  border-radius: 0 4px 4px 0;
+  border: 1px solid color-mix(in srgb, currentColor 45%, transparent);
+  border-radius: 4px;
   background: rgba(0, 0, 0, 0.28);
 }
 .panel.dialogue .feedback::before {
@@ -256,7 +256,7 @@
 .panel.dialogue .actions button {
   min-height: 44px;
   padding: 10px 22px;
-  font: 600 18px/1 "Cinzel", serif;
+  font: 600 18px/1 var(--font-display);
   letter-spacing: 0.04em;
   color: var(--cream);
   border: 1px solid #5d646f;
@@ -285,7 +285,7 @@
 .panel.dialogue .actions button:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
 .panel.dialogue .dlg-key {
   padding: 4px 8px 3px;
-  font: 600 15px/1 "Inter", system-ui, sans-serif;
+  font: 600 15px/1 var(--font-body);
   color: var(--muted);
   border: 1px solid #5d646f;
   border-bottom-width: 2px;
@@ -298,7 +298,7 @@
   display: inline-flex;
   align-items: center;
   gap: 12px;
-  font: 600 16px/1 "Cinzel", serif;
+  font: 600 16px/1 var(--font-display);
   letter-spacing: 0.08em;
   color: var(--muted);
 }

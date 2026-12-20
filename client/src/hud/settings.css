@@ -9,7 +9,7 @@
 
 /* ---- gear medallion ---- */
 .settings-gear {
-  position: fixed; left: 300px; top: 20px; z-index: 20;
+  position: fixed; left: 404px; top: 30px; z-index: 20;
   width: 52px; height: 52px; padding: 0; border-radius: 50%;
   display: grid; place-items: center;
   color: var(--gold); cursor: pointer; pointer-events: auto;
@@ -29,7 +29,7 @@
 .settings-dialog {
   width: min(840px, calc(100vw - 32px)); max-width: none; max-height: none;
   margin: auto; padding: 7px; border: 0; border-radius: 6px;
-  color: var(--cream); font: 400 18px/1.4 "Inter", system-ui, sans-serif;
+  color: var(--cream); font: 400 18px/1.4 var(--font-body);
   background: linear-gradient(160deg, #4a3322 0%, #2a1d14 45%, #3a291b 70%, #22170f 100%);
   box-shadow:
     0 0 0 1px rgba(232, 184, 90, 0.55), 0 0 0 3px #120d09,
@@ -57,7 +57,7 @@
 .settings-corner.br { bottom: 6px; right: 6px; transform: scale(-1); }
 
 .settings-head { text-align: center; margin-bottom: 22px; }
-.settings-title { margin: 0; font: 600 30px/1.2 "Cinzel", serif; letter-spacing: 0.08em; color: var(--gold); text-shadow: 0 2px 0 #120d09; }
+.settings-title { margin: 0; font: 600 30px/1.2 var(--font-display); letter-spacing: 0.08em; color: var(--gold); text-shadow: 0 2px 0 #120d09; }
 .settings-rule { display: flex; align-items: center; gap: 10px; width: min(360px, 80%); margin: 10px auto 0; }
 .settings-rule::before, .settings-rule::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, transparent, rgba(232, 184, 90, 0.7)); }
 .settings-rule::after { transform: scaleX(-1); }
@@ -66,7 +66,7 @@
 .settings-body { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; }
 .settings-keys { padding-left: 36px; border-left: 1px solid rgba(232, 184, 90, 0.18); }
 .settings-field { margin: 0 0 26px; padding: 0; border: 0; min-width: 0; }
-.settings-label { display: block; margin: 0 0 12px; padding: 0; font: 600 15px/1.2 "Cinzel", serif; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); }
+.settings-label { display: block; margin: 0 0 12px; padding: 0; font: 600 15px/1.2 var(--font-display); letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); }
 .settings-row { display: flex; justify-content: space-between; align-items: baseline; }
 .settings-value { font-weight: 600; color: var(--gold); font-variant-numeric: tabular-nums; }
 .settings-note { margin: 10px 0 0; color: var(--muted); }
@@ -121,7 +121,7 @@
 .settings-controls dd { margin: 0; }
 .settings-dialog kbd {
   display: inline-grid; place-items: center; min-width: 30px; height: 30px; padding: 0 8px;
-  font: 600 16px/1 "Inter", system-ui, sans-serif; color: var(--cream);
+  font: 600 16px/1 var(--font-body); color: var(--cream);
   background: linear-gradient(180deg, #3d2d1e, #281c12);
   border: 1px solid #5c4731; border-bottom-width: 3px; border-radius: 4px;
 }
@@ -134,7 +134,7 @@
 .settings-hint { display: flex; align-items: center; gap: 8px; color: var(--muted); }
 .settings-close {
   min-width: 150px; padding: 11px 26px; border-radius: 3px; cursor: pointer;
-  font: 600 18px/1 "Cinzel", serif; letter-spacing: 0.08em; color: var(--cream);
+  font: 600 18px/1 var(--font-display); letter-spacing: 0.08em; color: var(--cream);
   background: linear-gradient(180deg, #5c4029, #3a2818);
   border: 1px solid rgba(232, 184, 90, 0.7);
   box-shadow: inset 0 1px 0 rgba(255, 220, 160, 0.18), inset 0 -2px 4px rgba(0, 0, 0, 0.45), 0 2px 6px rgba(0, 0, 0, 0.5);

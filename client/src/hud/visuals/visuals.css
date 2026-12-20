@@ -61,7 +61,7 @@
 }
 .field-line .field-explain b {
   margin-right: 2px;
-  font: 600 19px "Cinzel", serif;
+  font: 600 19px var(--font-display);
   letter-spacing: 0.04em;
   color: var(--gold);
 }

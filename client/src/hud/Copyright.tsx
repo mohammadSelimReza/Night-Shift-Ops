@@ -1,4 +1,4 @@
-import "@fontsource/inter/400.css";
+import "./fonts.css";
 import "./keys.css";
 
 export function Copyright() {

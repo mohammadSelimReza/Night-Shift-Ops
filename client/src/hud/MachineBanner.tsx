@@ -1,6 +1,5 @@
-import "@fontsource/inter/400.css";
-import "@fontsource/inter/600.css";
 import type { GameStoreApi, GameView } from "../store/gameStore";
+import "./fonts.css";
 import "./banner.css";
 
 export function MachineBanner({ view, store }: { view: GameView; store: GameStoreApi }) {

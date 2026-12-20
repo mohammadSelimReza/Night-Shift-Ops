@@ -68,7 +68,7 @@ export interface World { minimap: MinimapSource; dispose(): void }
 
 export async function createWorld(canvas: HTMLCanvasElement, store: GameStoreApi): Promise<World> {
   const params = new URLSearchParams(location.search);
-  const quality = loadQuality();
+  const quality = params.has("test") ? "low" : loadQuality();
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, preserveDrawingBuffer: params.has("test") });
   const { scene, moon } = createScene();
   applyRendererQuality(renderer, moon, quality);
@@ -217,10 +217,12 @@ export async function createWorld(canvas: HTMLCanvasElement, store: GameStoreApi
     }),
   };
 
-  const clock = new THREE.Clock();
+  let postfxOk = true;
+  const clock = new THREE.Timer();
   renderer.setAnimationLoop(() => {
+    clock.update();
     const dt = Math.min(clock.getDelta(), 0.05);
-    const t = clock.elapsedTime;
+    const t = clock.getElapsed();
     const view = store.getState();
     const dir = cameraRelative(keyboard.direction(), rpg.yaw());
     const moving = mover.update(dt, dir, view.dialogue !== null);
@@ -241,7 +243,9 @@ export async function createWorld(canvas: HTMLCanvasElement, store: GameStoreApi
     rpg.follow(new THREE.Vector3(body.position.x, 0, body.position.z), dt);
     const npc = nearbyNpc();
     if (npc && !view.dialogue) prompt.show(npc.root.position, rpg.camera); else prompt.hide();
-    postfx.render();
+    if (postfxOk) {
+      try { postfx.render(); } catch (err) { postfxOk = false; console.error("Post-processing failed; using plain rendering", err); }
+    } else renderer.render(scene, rpg.camera);
   });
 
   if (params.has("test")) {

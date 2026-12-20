@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
-import "@fontsource/cinzel/600.css";
-import "@fontsource/inter/400.css";
 import { markAt, worldToMap, type MapMark, type MinimapRoad, type MinimapSource, type PlaceState } from "./minimapSource";
+import "./fonts.css";
 import "./minimap.css";
 
 const TAU = Math.PI * 2;

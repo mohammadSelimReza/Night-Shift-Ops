@@ -1,6 +1,5 @@
 import { Fragment } from "react";
-import "@fontsource/inter/400.css";
-import "@fontsource/inter/600.css";
+import "./fonts.css";
 import "./keys.css";
 
 const KEYS = [

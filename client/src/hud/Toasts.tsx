@@ -1,6 +1,5 @@
-import "@fontsource/cinzel/600.css";
-import "@fontsource/inter/400.css";
 import type { Toast } from "../store/gameStore";
+import "./fonts.css";
 import "./toasts.css";
 
 export const Toasts = ({ toasts }: { toasts: Toast[] }) => (

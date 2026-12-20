@@ -1,9 +1,7 @@
 import type { ReactNode } from "react";
-import "@fontsource/cinzel/600.css";
-import "@fontsource/inter/400.css";
-import "@fontsource/inter/600.css";
 import type { GameStoreApi, GameView } from "../store/gameStore";
 import { hintHistory } from "./hints";
+import "./fonts.css";
 import "./hint.css";
 
 const MAX_LEVEL = 4;

@@ -1,7 +1,5 @@
 import { useEffect, useState } from "react";
-import "@fontsource/cinzel/600.css";
-import "@fontsource/inter/400.css";
-import "@fontsource/inter/600.css";
+import "./fonts.css";
 import "./loading.css";
 
 export const LOADING_FADE_MS = 600;

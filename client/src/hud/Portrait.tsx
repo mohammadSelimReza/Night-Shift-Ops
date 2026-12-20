@@ -1,5 +1,4 @@
 import { useState, type CSSProperties } from "react";
-import "@fontsource/cinzel/600.css";
 import { monogram, portraitUrl } from "./portrait";
 
 type ImageStatus = "loading" | "loaded" | "failed";

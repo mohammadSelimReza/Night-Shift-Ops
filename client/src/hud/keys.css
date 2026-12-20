@@ -4,7 +4,7 @@
   /* Stays clear of Pip's panel (360px + gutters) on the right and stays centred, so it wraps on narrow screens. */
   max-width: max(440px, calc(100vw - 784px));
   margin: 0; padding: 6px 40px;
-  font: 400 15px/1.9 "Inter", system-ui, sans-serif; color: var(--muted); text-align: center;
+  font: 400 15px/1.9 var(--font-body); color: var(--muted); text-align: center;
   background: linear-gradient(90deg, transparent, rgba(12, 10, 8, 0.82) 14%, rgba(12, 10, 8, 0.82) 86%, transparent);
   pointer-events: none;
 }
@@ -19,14 +19,14 @@
 .keys-hint .sep { padding: 0 3px; color: rgba(232, 184, 90, 0.6); }
 .keys-hint kbd {
   display: inline-block; min-width: 1.7em; margin-right: 2px; padding: 0 7px;
-  font: 600 15px/1.5 "Inter", system-ui, sans-serif; color: var(--cream); text-align: center;
+  font: 600 15px/1.5 var(--font-body); color: var(--cream); text-align: center;
   border: 1px solid #585e68; border-bottom-width: 2px; border-radius: 4px;
   background: linear-gradient(180deg, #32363d, #1f2227);
 }
 
 .copyright {
   position: absolute; left: 18px; bottom: 1px; margin: 0;
-  font: 400 13px/15px "Inter", system-ui, sans-serif; color: var(--muted); opacity: 0.75;
+  font: 400 13px/15px var(--font-body); color: var(--muted); opacity: 0.75;
   text-shadow: 0 1px 2px #000;
   pointer-events: none;
 }

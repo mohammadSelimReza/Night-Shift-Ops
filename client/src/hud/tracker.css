@@ -9,7 +9,7 @@
 .panel.tracker {
   position: absolute; top: 232px; right: 16px; width: 340px;
   box-sizing: border-box; padding: 22px 22px 20px;
-  font: 400 18px/1.4 "Inter", system-ui, sans-serif; color: var(--cream);
+  font: 400 18px/1.4 var(--font-body); color: var(--cream);
   background:
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .93 0 0 0 0 .85 0 0 0 0 .68 .09 0 0 0 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23g)'/%3E%3C/svg%3E"),
     radial-gradient(130% 100% at 50% 30%, #3a2c1e 0%, var(--parchment) 55%, #1e1610 100%);
@@ -31,7 +31,7 @@
 
 .tracker .eyebrow {
   margin: 0; display: flex; align-items: center; gap: 10px;
-  font: 600 15px/1.2 "Inter", system-ui, sans-serif; letter-spacing: .14em; text-transform: uppercase;
+  font: 600 15px/1.2 var(--font-body); letter-spacing: .14em; text-transform: uppercase;
   color: var(--muted);
 }
 .tracker .eyebrow::after {
@@ -40,7 +40,7 @@
 }
 .tracker h3 {
   margin: 6px 0 0;
-  font: 600 21px/1.25 "Cinzel", serif; letter-spacing: .03em;
+  font: 600 21px/1.25 var(--font-display); letter-spacing: .03em;
   color: var(--gold); text-shadow: 0 1px 0 rgba(0, 0, 0, .85);
 }
 .tracker h3::after {

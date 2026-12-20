@@ -26,7 +26,7 @@
   filter: drop-shadow(0 1px 1.5px rgba(0, 0, 0, 0.85));
 }
 .minimap-north path { fill: #23272d; stroke: var(--gold); stroke-width: 1.3; stroke-linejoin: round; }
-.minimap-north text { font: 600 15px "Cinzel", serif; fill: var(--gold); text-anchor: middle; dominant-baseline: central; }
+.minimap-north text { font: 600 15px var(--font-display); fill: var(--gold); text-anchor: middle; dominant-baseline: central; }
 
 /* Sits left of the place: the map hugs the screen's right edge, so there is always room on that side. */
 .minimap-tip {
@@ -54,8 +54,8 @@
   border-right: 1px solid rgba(232, 184, 90, 0.7);
   transform: translateY(-50%) rotate(45deg);
 }
-.minimap-tip b { display: block; font: 600 16px/1.3 "Cinzel", serif; letter-spacing: 0.03em; }
-.minimap-tip span { display: block; font: 400 15px/1.35 "Inter", system-ui, sans-serif; color: var(--muted); }
+.minimap-tip b { display: block; font: 600 16px/1.3 var(--font-display); letter-spacing: 0.03em; }
+.minimap-tip span { display: block; font: 400 15px/1.35 var(--font-body); color: var(--muted); }
 .minimap-tip.available span { color: var(--gold); }
 .minimap-tip.active span { color: var(--ember); }
 .minimap-tip.done span { color: var(--good); }

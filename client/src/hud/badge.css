@@ -9,7 +9,7 @@
   position: absolute; top: 16px; left: 16px;
   box-sizing: border-box; width: 376px; height: 104px;
   display: flex; align-items: center;
-  font-family: "Inter", system-ui, sans-serif; color: var(--cream);
+  font-family: var(--font-body); color: var(--cream);
 }
 .player-badge *, .player-badge *::before, .player-badge *::after { box-sizing: border-box; }
 .hud > .player-badge { pointer-events: none; }
@@ -54,20 +54,20 @@
 }
 .pb-name {
   margin: 0;
-  font: 600 22px/1.15 "Cinzel", serif; letter-spacing: .05em;
+  font: 600 22px/1.15 var(--font-display); letter-spacing: .05em;
   color: var(--cream); text-shadow: 0 1px 0 rgba(0, 0, 0, .9);
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
 .pb-meta { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin-top: 3px; }
 .pb-rank {
   min-width: 0;
-  font: 600 17px/1.2 "Cinzel", serif; letter-spacing: .04em;
+  font: 600 17px/1.2 var(--font-display); letter-spacing: .04em;
   color: var(--gold); text-shadow: 0 1px 0 rgba(0, 0, 0, .9);
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
 .pb-xp-text {
   flex: none;
-  font: 600 16px/1.2 "Inter", system-ui, sans-serif; font-variant-numeric: tabular-nums;
+  font: 600 16px/1.2 var(--font-body); font-variant-numeric: tabular-nums;
   color: var(--muted);
 }
 

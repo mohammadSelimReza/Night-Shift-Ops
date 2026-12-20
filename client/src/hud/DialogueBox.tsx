@@ -1,13 +1,11 @@
 import { useEffect } from "react";
-import "@fontsource/cinzel/600.css";
-import "@fontsource/inter/400.css";
-import "@fontsource/inter/600.css";
 import type { GameStoreApi } from "../store/gameStore";
 import type { DialogueState } from "./dialogueReducer";
 import { isAnsweredCorrectly } from "./dialogueReducer";
 import { Portrait } from "./Portrait";
 import { portraitId } from "./portrait";
 import { TeachVisual } from "./visuals";
+import "./fonts.css";
 import "./dialogue.css";
 
 export function DialogueBox({ store, d }: { store: GameStoreApi; d: DialogueState }) {

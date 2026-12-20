@@ -1,8 +1,6 @@
-import "@fontsource/cinzel/600.css";
-import "@fontsource/inter/400.css";
-import "@fontsource/inter/600.css";
 import { Portrait } from "./Portrait";
 import { rankFor, xpLabel } from "./rank";
+import "./fonts.css";
 import "./badge.css";
 
 /** Top-left badge: portrait medallion, name, rank and XP toward the next rank. */

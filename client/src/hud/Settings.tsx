@@ -1,8 +1,6 @@
 import { useEffect, useId, useRef, type CSSProperties, type SyntheticEvent } from "react";
 import type { Quality } from "../world/quality";
-import "@fontsource/cinzel/600.css";
-import "@fontsource/inter/400.css";
-import "@fontsource/inter/600.css";
+import "./fonts.css";
 import "./settings.css";
 
 const QUALITY_OPTIONS: readonly { value: Quality; label: string; note: string }[] = [

@@ -2,8 +2,8 @@ import { useEffect, useRef } from "react";
 import { Terminal } from "@xterm/xterm";
 import { FitAddon } from "@xterm/addon-fit";
 import "@xterm/xterm/css/xterm.css";
-import "@fontsource/cinzel/600.css";
 import { reconnectingSocket } from "../net/socket";
+import "./fonts.css";
 import "./terminal.css";
 
 const THEME = { background: "#0b0f17", foreground: "#d7dce5", cursor: "#f2c14e", yellow: "#f2c14e", brightBlack: "#6b7280" };

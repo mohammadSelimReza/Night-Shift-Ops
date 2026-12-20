@@ -5,7 +5,7 @@
 @import "@fontsource/alegreya-sans/700.css";
 
 :root {
-  --font-display: "Cinzel", "Times New Roman", serif;
+  --font-display: var(--font-display);
   --font-body: "Alegreya Sans", "Segoe UI", system-ui, sans-serif;
   --font-mono: Consolas, "DejaVu Sans Mono", monospace;
 }
