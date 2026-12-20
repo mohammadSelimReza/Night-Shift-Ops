@@ -53,3 +53,11 @@ landmark.smoke points, fireflies), minimap place icons (verify visible), NPC por
 remove demo pages + spike before release, code-split the 1.4 MB bundle, real characters (HF token → TRELLIS → Mixamo).
 User's own Chrome showed a black canvas once (headless renders fine); post-FX now falls back to plain rendering on error —
 if it recurs, get the F12 console output.
+
+## Guild worlds (2026-12-21) — merged to main 7dd3f56, deployed
+Spec: docs/superpowers/specs/2026-12-20-guilds-design.md. Town = hub (worlds/town.ts) with 6 guild towers (guilds.ts: order, unlock rules);
+System Administration hall (guilds/sysadmin/world.ts) is a lazily imported chunk; World.ts is the runtime that fades, disposes the old
+world (disposeScene + clearModelCache) and loads the next. Save remembers `world`; server stops the idle Linux machine after 15 min.
+Journal (J), Esc/✕ closes dialogue. 336 tests + 4 e2e green.
+Not yet: per-guild machine names (only one guild open), other guild interiors, more SysAdmin station quests (skel, usermod, sudo,
+permissions, performance, logs) — content work.
