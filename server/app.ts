@@ -20,6 +20,7 @@ export interface ServerOptions {
   staticDir?: string;
   checkDebounceMs?: number;
   aiHint?: AiHint;
+  idleStopMs?: number;
   /** Browser origins allowed to open sockets; requests without an Origin header (local tools) are allowed. */
   allowedOrigins: string[];
 }
@@ -27,7 +28,7 @@ export interface ServerOptions {
 export async function startServer(opts: ServerOptions): Promise<{ port: number; close(): Promise<void>; hub: GameHub }> {
   const quests = loadQuests(opts.contentDir, opts.sandboxQuestDir);
   const store = new SaveStore(opts.savePath);
-  const hub = new GameHub({ session: new Session(quests, store.load()), store, machine: opts.machine, quests, debounceMs: opts.checkDebounceMs, aiHint: opts.aiHint });
+  const hub = new GameHub({ session: new Session(quests, store.load()), store, machine: opts.machine, quests, debounceMs: opts.checkDebounceMs, aiHint: opts.aiHint, idleStopMs: opts.idleStopMs });
 
   const app = express();
   app.get("/api/health", (_req, res) => { res.json({ ok: true }); });
@@ -53,6 +54,7 @@ export async function startServer(opts: ServerOptions): Promise<{ port: number; 
     port: (server.address() as AddressInfo).port,
     hub,
     close: () => new Promise((resolve) => {
+      hub.close();
       Object.values(sockets).forEach((wss) => wss.clients.forEach((c) => c.terminate()));
       server.close(() => resolve());
     }),

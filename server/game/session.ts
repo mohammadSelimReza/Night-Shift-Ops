@@ -46,6 +46,10 @@ export class Session {
     return { level: p.hintLevel, text: quest.hints[p.hintLevel - 1], xpCost };
   }
 
+  setWorld(world: string): void {
+    this.state.world = world;
+  }
+
   activeQuestId(): string | null {
     return Object.entries(this.state.quests).find(([, p]) => p.status === "active")?.[0] ?? null;
   }

@@ -12,6 +12,7 @@ export interface ShellStream {
 export interface Machine {
   ensure(): Promise<void>;
   recreate(): Promise<void>;
+  stop(): Promise<void>;
   runCheck(questId: string, objectiveId: string): Promise<boolean>;
   runSetup(questId: string): Promise<void>;
   openShell(cols: number, rows: number): Promise<ShellStream>;
@@ -62,6 +63,10 @@ export class DockerMachine implements Machine {
   async recreate(): Promise<void> {
     await this.docker.getContainer(this.name).remove({ force: true }).catch(() => {});
     await this.ensure();
+  }
+
+  async stop(): Promise<void> {
+    await this.docker.getContainer(this.name).stop({ t: 2 }).catch(() => {});
   }
 
   async runCheck(questId: string, objectiveId: string): Promise<boolean> {

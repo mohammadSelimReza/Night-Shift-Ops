@@ -18,6 +18,7 @@ export const ObjectiveSchema = z.object({ id: z.string().regex(/^[a-z0-9-]+$/), 
 export const QuestSchema = z.object({
   id: z.string().regex(/^[a-z0-9-]+$/),
   region: z.string(),
+  guild: z.string().default("sysadmin"),
   title: z.string(),
   giver: z.object({ id: z.string(), name: z.string() }),
   building: z.string(),

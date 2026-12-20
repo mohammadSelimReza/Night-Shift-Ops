@@ -11,6 +11,7 @@ export interface QuestProgress {
 
 export interface SaveState {
   xp: number;
+  world?: string;
   quests: Record<string, QuestProgress>;
 }
 
@@ -19,7 +20,8 @@ export type ClientMsg =
   | { t: "startQuest"; questId: string }
   | { t: "teachDone"; questId: string }
   | { t: "hint"; questId: string }
-  | { t: "restoreMachine" };
+  | { t: "restoreMachine" }
+  | { t: "enterWorld"; world: string };
 
 export type ServerMsg =
   | { t: "state"; save: SaveState; quests: Quest[] }

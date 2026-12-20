@@ -2,7 +2,8 @@ id: town-hall
 region: linux-town
 title: New Faces in Town
 giver: { id: mayor, name: Mayor Odessa }
-building: town-hall
+guild: sysadmin
+building: users-groups
 
 teach:
   - speaker: Mayor Odessa

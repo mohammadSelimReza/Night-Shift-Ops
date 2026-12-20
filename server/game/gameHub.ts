@@ -18,6 +18,8 @@ export interface GameHubOptions {
   quests: Quest[];
   debounceMs?: number;
   aiHint?: AiHint;
+  /** Stop the Linux machine after this long without activity (it restarts on demand). */
+  idleStopMs?: number;
 }
 
 /** Connects the session, the player's machine and every open socket. */
@@ -27,6 +29,8 @@ export class GameHub extends EventEmitter {
   private readonly limiter = new RateLimiter(6);
   private machineReady: Promise<boolean> | null = null;
   private hints: Promise<void> = Promise.resolve();
+  private lastActivity = Date.now();
+  private readonly idleTimer: NodeJS.Timeout;
   private restoring: { promise: Promise<void>; rebuild: boolean } | null = null;
   private readonly session: Session;
   private readonly store: SaveStore;
@@ -43,6 +47,9 @@ export class GameHub extends EventEmitter {
     this.quests = opts.quests;
     this.aiHint = opts.aiHint;
     this.scheduler = new CheckScheduler(() => this.runChecks(), opts.debounceMs);
+    const idleMs = opts.idleStopMs ?? 15 * 60_000;
+    this.idleTimer = setInterval(() => this.stopIfIdle(idleMs), Math.max(50, Math.min(idleMs / 3, 60_000)));
+    this.idleTimer.unref();
   }
 
   addClient(send: (m: ServerMsg) => void): () => void {
@@ -60,6 +67,7 @@ export class GameHub extends EventEmitter {
   }
 
   async handle(msg: ClientMsg, reply: (m: ServerMsg) => void): Promise<void> {
+    this.touch();
     switch (msg.t) {
       case "hello":
         reply({ t: "state", save: this.session.snapshot(), quests: this.quests });
@@ -78,6 +86,10 @@ export class GameHub extends EventEmitter {
       case "hint":
         this.hints = this.hints.then(() => this.giveHint(msg.questId, reply)).catch(() => {});
         return this.hints;
+      case "enterWorld":
+        this.session.setWorld(msg.world);
+        this.save();
+        return;
       case "restoreMachine":
         await this.restore(true);
         return;
@@ -85,8 +97,23 @@ export class GameHub extends EventEmitter {
   }
 
   onTerminalInput(data: string): void {
+    this.touch();
     this.history.input(data);
     if (data.includes("\r") && this.session.activeQuestId()) this.scheduler.poke();
+  }
+
+  close(): void {
+    clearInterval(this.idleTimer);
+  }
+
+  private touch(): void {
+    this.lastActivity = Date.now();
+  }
+
+  private async stopIfIdle(idleMs: number): Promise<void> {
+    if (!this.machineReady || Date.now() - this.lastActivity < idleMs) return;
+    this.machineReady = null;
+    await this.machine.stop();
   }
 
   /** Brings the machine back. Overlapping calls share one run; a rebuild request upgrades a pending plain restore. */

@@ -15,9 +15,9 @@ afterEach(async () => { await close?.(); close = undefined; });
 
 let hub: Awaited<ReturnType<typeof startServer>>["hub"];
 
-async function boot(machine = new FakeMachine(), savePath = path.join(fs.mkdtempSync(path.join(os.tmpdir(), "dq-")), "save.json"), aiHint?: AiHint) {
+async function boot(machine = new FakeMachine(), savePath = path.join(fs.mkdtempSync(path.join(os.tmpdir(), "dq-")), "save.json"), aiHint?: AiHint, idleStopMs?: number) {
   const server = await startServer({
-    port: 0, host: "127.0.0.1", machine, savePath, aiHint, allowedOrigins: ["http://localhost:7200"],
+    port: 0, host: "127.0.0.1", machine, savePath, aiHint, allowedOrigins: ["http://localhost:7200"], idleStopMs,
     contentDir: path.join(F, "valid"), sandboxQuestDir: path.join(F, "sandbox"), checkDebounceMs: 20,
   });
   close = server.close;
@@ -188,5 +188,24 @@ describe("game server", () => {
     g.send({ t: "hint", questId: "no-such-quest" });
     g.send({ t: "hint", questId: "demo" });
     expect(await g.next("hint")).toMatchObject({ text: "nudge" });
+  });
+
+  it("remembers which world the player is in", async () => {
+    const { url, savePath } = await boot();
+    const g = connect(`${url}/ws/game`);
+    await g.opened;
+    g.send({ t: "hello" });
+    await g.next("state");
+    g.send({ t: "enterWorld", world: "sysadmin" });
+    await expect.poll(() => JSON.parse(fs.readFileSync(savePath, "utf8")).world).toBe("sysadmin");
+  });
+
+  it("stops an idle machine and starts it again when needed", async () => {
+    const { url, machine } = await boot(undefined, undefined, undefined, 150);
+    const g = await startDemo(url);
+    await expect.poll(() => machine.stops, { timeout: 2000 }).toBeGreaterThan(0);
+    const calls = machine.ensureCalls;
+    g.send({ t: "hello" });
+    await expect.poll(() => machine.ensureCalls).toBeGreaterThan(calls);
   });
 });
