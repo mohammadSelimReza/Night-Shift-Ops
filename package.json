@@ -7,7 +7,11 @@
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
     "sandbox:build": "docker build -q -t dq-sandbox:dev sandbox",
-    "sandbox:test": "bash sandbox/tests/run.sh town-hall"
+    "sandbox:test": "bash sandbox/tests/run.sh town-hall",
+    "dev:server": "tsx watch server/index.ts",
+    "dev:client": "vite --config client/vite.config.ts",
+    "dev": "npm run sandbox:build && (npm run dev:server & npm run dev:client)",
+    "build": "vite build --config client/vite.config.ts"
   },
   "dependencies": {
     "@xterm/addon-fit": "^0.11.0",
