@@ -1,0 +1,506 @@
+{
+ "generator": "scripts/optimize-assets.mjs",
+ "recipe": {
+  "v": 1,
+  "MAX_SIZE": 1024,
+  "TILING_MAX_SIZE": 2048,
+  "TILING": "UnevenBrick|Brick|RoundTiles|Plaster|RockTrim",
+  "JPEG_QUALITY": {
+   "color": 85,
+   "data": 85,
+   "normal": 92
+  },
+  "ALPHA_VISIBLE": 250,
+  "GLB_IMAGE_MIN_BYTES": 65536,
+  "MIN_SAVING": 0.9
+ },
+ "packs": {
+  "village": {
+   "before": 60398377,
+   "after": 13308013,
+   "texturesBefore": 54082890,
+   "texturesAfter": 7154863,
+   "files": {
+    "T_Brick_BaseColor.png": {
+     "out": "T_Brick_BaseColor.jpg",
+     "mimeType": "image/jpeg",
+     "kind": "color",
+     "alpha": false,
+     "width": 2048,
+     "height": 2048,
+     "srcBytes": 2447169,
+     "outBytes": 196927,
+     "key": "17a214c63a035cfb",
+     "hash": "fbd29253baa884ed"
+    },
+    "T_Brick_Normal.png": {
+     "out": "T_Brick_Normal.jpg",
+     "mimeType": "image/jpeg",
+     "kind": "normal",
+     "alpha": false,
+     "width": 2048,
+     "height": 2048,
+     "srcBytes": 4474267,
+     "outBytes": 1111991,
+     "key": "6773715ab54f78e9",
+     "hash": "51234a9321a72b3b"
+    },
+    "T_Brick_Roughness.png": {
+     "out": "T_Brick_Roughness.jpg",
+     "mimeType": "image/jpeg",
+     "kind": "data",
+     "alpha": false,
+     "width": 2048,
+     "height": 2048,
+     "srcBytes": 689204,
+     "outBytes": 95421,
+     "key": "d21f8c7ca8684b3b",
+     "hash": "2ef35feb52d09302"
+    },
+    "T_MetalOrnaments_BaseColor.png": {
+     "out": "T_MetalOrnaments_BaseColor.jpg",
+     "mimeType": "image/jpeg",
+     "kind": "color",
+     "alpha": false,
+     "width": 1024,
+     "height": 1024,
+     "srcBytes": 725116,
+     "outBytes": 152435,
+     "key": "e57109997f735ea0",
+     "hash": "1bb2c99fce05d52a"
+    },
+    "T_MetalOrnaments_Roughness.png": {
+     "out": "T_MetalOrnaments_Roughness.jpg",
+     "mimeType": "image/jpeg",
+     "kind": "data",
+     "alpha": false,
+     "width": 512,
+     "height": 512,
+     "srcBytes": 89547,
+     "outBytes": 22634,
+     "key": "a74675e8b6f6c97b",
+     "hash": "c69ae78d60e8ba95"
+    },
+    "T_Plaster_BaseColor.png": {
+     "out": "T_Plaster_BaseColor.jpg",
+     "mimeType": "image/jpeg",
+     "kind": "color",
+     "alpha": false,
+     "width": 2048,
+     "height": 2048,
+     "srcBytes": 3316410,
+     "outBytes": 152594,
+     "key": "2b76ac601afd7e80",
+     "hash": "f1e6abd9476df0fa"
+    },
+    "T_Plaster_Normal.png": {
+     "out": "T_Plaster_Normal.jpg",
+     "mimeType": "image/jpeg",
+     "kind": "normal",
+     "alpha": false,
+     "width": 2048,
+     "height": 2048,
+     "srcBytes": 4607606,
+     "outBytes": 632940,
+     "key": "c90fed43fdf42026",
+     "hash": "d8fea857463361a7"
+    },
+    "T_Plaster_ORM.png": {
+     "out": "T_Plaster_ORM.jpg",
+     "mimeType": "image/jpeg",
+     "kind": "data",
+     "alpha": false,
+     "width": 2048,
+     "height": 2048,
+     "srcBytes": 2381579,
+     "outBytes": 233297,
+     "key": "5a7e9dc4cf877316",
+     "hash": "9647ab97f2a101ce"
+    },
+    "T_RedBrick_BaseColor.png": {
+     "out": "T_RedBrick_BaseColor.jpg",
+     "mimeType": "image/jpeg",
+     "kind": "color",
+     "alpha": false,
+     "width": 2048,
+     "height": 2048,
+     "srcBytes": 2525865,
+     "outBytes": 278655,
+     "key": "9e8a31c90ec28de9",
+     "hash": "9a7e080dd17ef685"
+    },
+    "T_RockTrim_BaseColor.png": {
+     "out": "T_RockTrim_BaseColor.jpg",
+     "mimeType": "image/jpeg",
+     "kind": "color",
+     "alpha": false,
+     "width": 2048,
+     "height": 2048,
+     "srcBytes": 1908835,
+     "outBytes": 199595,
+     "key": "a2f3ef99682ed3a3",
+     "hash": "22d31f8f0d03ed76"
+    },
+    "T_RockTrim_Normal.png": {
+     "out": "T_RockTrim_Normal.jpg",
+     "mimeType": "image/jpeg",
+     "kind": "normal",
+     "alpha": false,
+     "width": 2048,
+     "height": 2048,
+     "srcBytes": 3925938,
+     "outBytes": 841620,
+     "key": "f951968d99a1c468",
+     "hash": "427598481602dc73"
+    },
+    "T_RockTrim_ORM.png": {
+     "out": "T_RockTrim_ORM.jpg",
+     "mimeType": "image/jpeg",
+     "kind": "data",
+     "alpha": false,
+     "width": 2048,
+     "height": 2048,
+     "srcBytes": 1625807,
+     "outBytes": 206290,
+     "key": "50f300a37f68ea4c",
+     "hash": "5fad6a75f44f6ba5"
+    },
+    "T_RoundTiles_BaseColor.png": {
+     "out": "T_RoundTiles_BaseColor.jpg",
+     "mimeType": "image/jpeg",
+     "kind": "color",
+     "alpha": false,
+     "width": 2048,
+     "height": 2048,
+     "srcBytes": 4352034,
+     "outBytes": 234152,
+     "key": "1e993b1086726ffa",
+     "hash": "dd1f935452c5ead3"
+    },
+    "T_RoundTiles_Normal.png": {
+     "out": "T_RoundTiles_Normal.jpg",
+     "mimeType": "image/jpeg",
+     "kind": "normal",
+     "alpha": false,
+     "width": 2048,
+     "height": 2048,
+     "srcBytes": 3792369,
+     "outBytes": 493585,
+     "key": "1b9ceda7ef2d412d",
+     "hash": "522529fe19fbdb2e"
+    },
+    "T_RoundTiles_Roughness.png": {
+     "out": "T_RoundTiles_Roughness.jpg",
+     "mimeType": "image/jpeg",
+     "kind": "data",
+     "alpha": false,
+     "width": 2048,
+     "height": 2048,
+     "srcBytes": 1624660,
+     "outBytes": 172006,
+     "key": "bed716ec89b4d3f1",
+     "hash": "1782f5fdd91ddc13"
+    },
+    "T_UnevenBrick_BaseColor.png": {
+     "out": "T_UnevenBrick_BaseColor.jpg",
+     "mimeType": "image/jpeg",
+     "kind": "color",
+     "alpha": false,
+     "width": 2048,
+     "height": 2048,
+     "srcBytes": 2945342,
+     "outBytes": 223740,
+     "key": "57daf49a5aa410b3",
+     "hash": "79f364062b9ab7a1"
+    },
+    "T_UnevenBrick_Normal.png": {
+     "out": "T_UnevenBrick_Normal.jpg",
+     "mimeType": "image/jpeg",
+     "kind": "normal",
+     "alpha": false,
+     "width": 2048,
+     "height": 2048,
+     "srcBytes": 3866626,
+     "outBytes": 851485,
+     "key": "7507e187f0e3878f",
+     "hash": "cf47ba5ca61db406"
+    },
+    "T_UnevenBrick_Roughness.png": {
+     "out": "T_UnevenBrick_Roughness.jpg",
+     "mimeType": "image/jpeg",
+     "kind": "data",
+     "alpha": false,
+     "width": 2048,
+     "height": 2048,
+     "srcBytes": 1246162,
+     "outBytes": 318439,
+     "key": "3ce2dfb47b6b3de6",
+     "hash": "2c1806247cf88a55"
+    },
+    "T_VineLeaf_png.png": {
+     "out": "T_VineLeaf_png.png",
+     "mimeType": "image/png",
+     "kind": "color",
+     "alpha": true,
+     "width": 512,
+     "height": 512,
+     "srcBytes": 162432,
+     "outBytes": 72342,
+     "key": "b1cb2de3e973af0e",
+     "hash": "1063f9d299a1cfd6"
+    },
+    "T_WoodTrim_BaseColor.png": {
+     "out": "T_WoodTrim_BaseColor.jpg",
+     "mimeType": "image/jpeg",
+     "kind": "color",
+     "alpha": false,
+     "width": 1024,
+     "height": 1024,
+     "srcBytes": 2082310,
+     "outBytes": 132093,
+     "key": "f414114ba6d8cc47",
+     "hash": "c38b04171844c253"
+    },
+    "T_WoodTrim_Normal.png": {
+     "out": "T_WoodTrim_Normal.jpg",
+     "mimeType": "image/jpeg",
+     "kind": "normal",
+     "alpha": false,
+     "width": 1024,
+     "height": 1024,
+     "srcBytes": 3596501,
+     "outBytes": 348810,
+     "key": "ebdb18a08477039d",
+     "hash": "264787375eeb3db2"
+    },
+    "T_WoodTrim_Roughness.png": {
+     "out": "T_WoodTrim_Roughness.jpg",
+     "mimeType": "image/jpeg",
+     "kind": "data",
+     "alpha": false,
+     "width": 1024,
+     "height": 1024,
+     "srcBytes": 1697111,
+     "outBytes": 183812,
+     "key": "2b22f4f62c98b966",
+     "hash": "ece9b614c9230036"
+    }
+   }
+  },
+  "props": {
+   "before": 32654625,
+   "after": 4108924,
+   "texturesBefore": 30844272,
+   "texturesAfter": 2329824,
+   "files": {
+    "T_Trim_Cloth_BaseColor.png": {
+     "out": "T_Trim_Cloth_BaseColor.jpg",
+     "mimeType": "image/jpeg",
+     "kind": "color",
+     "alpha": false,
+     "width": 1024,
+     "height": 1024,
+     "srcBytes": 1936754,
+     "outBytes": 86447,
+     "key": "720dfd728eb6ea4c",
+     "hash": "d0628bfa3703ad3e"
+    },
+    "T_Trim_Cloth_Normal.png": {
+     "out": "T_Trim_Cloth_Normal.jpg",
+     "mimeType": "image/jpeg",
+     "kind": "normal",
+     "alpha": false,
+     "width": 1024,
+     "height": 1024,
+     "srcBytes": 3920858,
+     "outBytes": 230382,
+     "key": "0b4cbb5ba40b0789",
+     "hash": "bd9452e4aa8dedfa"
+    },
+    "T_Trim_Cloth_ORM.png": {
+     "out": "T_Trim_Cloth_ORM.jpg",
+     "mimeType": "image/jpeg",
+     "kind": "data",
+     "alpha": false,
+     "width": 1024,
+     "height": 1024,
+     "srcBytes": 623426,
+     "outBytes": 35184,
+     "key": "85a6b59e12b731f5",
+     "hash": "ab8d7c077da97679"
+    },
+    "T_Trim_Furniture_BaseColor.png": {
+     "out": "T_Trim_Furniture_BaseColor.jpg",
+     "mimeType": "image/jpeg",
+     "kind": "color",
+     "alpha": false,
+     "width": 1024,
+     "height": 1024,
+     "srcBytes": 2232961,
+     "outBytes": 137677,
+     "key": "303f6ec2104fb21f",
+     "hash": "0b334ac36ffb1021"
+    },
+    "T_Trim_Furniture_Normal.png": {
+     "out": "T_Trim_Furniture_Normal.jpg",
+     "mimeType": "image/jpeg",
+     "kind": "normal",
+     "alpha": false,
+     "width": 1024,
+     "height": 1024,
+     "srcBytes": 3485710,
+     "outBytes": 314367,
+     "key": "2db57b64a88a2f4f",
+     "hash": "534e780bfd979f9c"
+    },
+    "T_Trim_Furniture_ORM.png": {
+     "out": "T_Trim_Furniture_ORM.jpg",
+     "mimeType": "image/jpeg",
+     "kind": "data",
+     "alpha": false,
+     "width": 1024,
+     "height": 1024,
+     "srcBytes": 2064585,
+     "outBytes": 173391,
+     "key": "22dd744c0dbae9bc",
+     "hash": "8c8677a44125c449"
+    },
+    "T_Trim_Metal_BaseColor.png": {
+     "out": "T_Trim_Metal_BaseColor.jpg",
+     "mimeType": "image/jpeg",
+     "kind": "color",
+     "alpha": false,
+     "width": 1024,
+     "height": 1024,
+     "srcBytes": 1361221,
+     "outBytes": 89411,
+     "key": "edc56d152935bd13",
+     "hash": "73513aa498ba3aef"
+    },
+    "T_Trim_Metal_Normal.png": {
+     "out": "T_Trim_Metal_Normal.jpg",
+     "mimeType": "image/jpeg",
+     "kind": "normal",
+     "alpha": false,
+     "width": 1024,
+     "height": 1024,
+     "srcBytes": 3625541,
+     "outBytes": 290454,
+     "key": "fbb1d45fb552e443",
+     "hash": "a73cc24bea9dde47"
+    },
+    "T_Trim_Metal_ORM.png": {
+     "out": "T_Trim_Metal_ORM.jpg",
+     "mimeType": "image/jpeg",
+     "kind": "data",
+     "alpha": false,
+     "width": 1024,
+     "height": 1024,
+     "srcBytes": 1871475,
+     "outBytes": 114425,
+     "key": "be7bedfbadadc1e2",
+     "hash": "3b03e561e17e56db"
+    },
+    "T_Trim_Props_BaseColor.png": {
+     "out": "T_Trim_Props_BaseColor.jpg",
+     "mimeType": "image/jpeg",
+     "kind": "color",
+     "alpha": false,
+     "width": 1024,
+     "height": 1024,
+     "srcBytes": 2263132,
+     "outBytes": 178092,
+     "key": "b5c090669627792c",
+     "hash": "fd6c7afee02f5639"
+    },
+    "T_Trim_Props_Normal.png": {
+     "out": "T_Trim_Props_Normal.jpg",
+     "mimeType": "image/jpeg",
+     "kind": "normal",
+     "alpha": false,
+     "width": 1024,
+     "height": 1024,
+     "srcBytes": 4441458,
+     "outBytes": 425375,
+     "key": "638308a167f4b78d",
+     "hash": "69ebf00108708ddb"
+    },
+    "T_Trim_Props_ORM.png": {
+     "out": "T_Trim_Props_ORM.jpg",
+     "mimeType": "image/jpeg",
+     "kind": "data",
+     "alpha": false,
+     "width": 1024,
+     "height": 1024,
+     "srcBytes": 3017151,
+     "outBytes": 254619,
+     "key": "a9dfa99e0e87b0e8",
+     "hash": "fefe2be015d41c7f"
+    }
+   }
+  },
+  "kaykit/town": {
+   "before": 1502294,
+   "after": 1461440,
+   "texturesBefore": 15783,
+   "texturesAfter": 11984,
+   "files": {
+    "hexagons_medieval.png": {
+     "out": "hexagons_medieval.png",
+     "mimeType": "image/png",
+     "kind": "color",
+     "alpha": false,
+     "width": 1024,
+     "height": 1024,
+     "srcBytes": 15783,
+     "outBytes": 11984,
+     "key": "1e3fbbbb03b71728",
+     "hash": "98df11976bd8a1ba"
+    }
+   }
+  },
+  "kaykit/characters": {
+   "before": 18075976,
+   "after": 18075976,
+   "texturesBefore": 0,
+   "texturesAfter": 0,
+   "files": {
+    "Barbarian.glb": {
+     "out": "Barbarian.glb",
+     "srcBytes": 3613268,
+     "outBytes": 3613268,
+     "key": "14e392305a4540bd",
+     "hash": "cefc311a0e10c785"
+    },
+    "Knight.glb": {
+     "out": "Knight.glb",
+     "srcBytes": 3659532,
+     "outBytes": 3659532,
+     "key": "08ea78ddc119327d",
+     "hash": "60428e3abc09ba83"
+    },
+    "Mage.glb": {
+     "out": "Mage.glb",
+     "srcBytes": 3589240,
+     "outBytes": 3589240,
+     "key": "1a855ee12b0a5d92",
+     "hash": "cf898585da33fab5"
+    },
+    "Rogue.glb": {
+     "out": "Rogue.glb",
+     "srcBytes": 3616284,
+     "outBytes": 3616284,
+     "key": "5d3767889af696ad",
+     "hash": "e825437cd4d2ee9c"
+    },
+    "Rogue_Hooded.glb": {
+     "out": "Rogue_Hooded.glb",
+     "srcBytes": 3597652,
+     "outBytes": 3597652,
+     "key": "4017d6aed97ec9d2",
+     "hash": "93e6e25213009952"
+    }
+   }
+  }
+ }
+}

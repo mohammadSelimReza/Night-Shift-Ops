@@ -1,0 +1,71 @@
+/* Teaching visuals. Selectors start with .field-line so they outrank the older hud.css rules, which load later. */
+.field-line { margin: 2px 0 16px; }
+
+/* Riveted iron plate holding the config line like an engraved slate. */
+.field-line .field-frame {
+  --rivet: #9aa0a8 0 1.4px, #15181c 2px, transparent 2.6px;
+  padding: 8px;
+  border-radius: 4px;
+  background:
+    radial-gradient(circle at 4px 4px, var(--rivet)),
+    radial-gradient(circle at calc(100% - 4px) 4px, var(--rivet)),
+    radial-gradient(circle at 4px calc(100% - 4px), var(--rivet)),
+    radial-gradient(circle at calc(100% - 4px) calc(100% - 4px), var(--rivet)),
+    linear-gradient(180deg, #4b515a 0%, #33373e 50%, #272a30 100%);
+  box-shadow:
+    0 0 0 1px #070504,
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.45),
+    0 3px 8px rgba(0, 0, 0, 0.45);
+}
+
+.field-line .field-code {
+  display: block;
+  overflow-x: auto;
+  white-space: nowrap;
+  padding: 10px 12px;
+  border-radius: 2px;
+  font: 19px/1.5 Consolas, "DejaVu Sans Mono", monospace;
+  color: var(--cream);
+  background: linear-gradient(180deg, #0a0806, #120e0a);
+  box-shadow: inset 0 0 0 1px #000, inset 0 3px 8px rgba(0, 0, 0, 0.85);
+  scrollbar-width: thin;
+  scrollbar-color: #5a616c transparent;
+}
+.field-line .sep { padding: 0 1px; color: #7f8690; }
+
+.field-line .field {
+  margin: 0;
+  padding: 2px 4px;
+  font: inherit;
+  color: inherit;
+  border: 0;
+  border-radius: 3px;
+  background: none;
+  cursor: help;
+  transition: color 120ms, background-color 120ms;
+}
+.field-line .field:hover { color: #f3d79a; }
+.field-line .field.on {
+  color: #f6dca0;
+  background: rgba(232, 184, 90, 0.2);
+  box-shadow: inset 0 0 0 1px var(--gold), 0 0 8px rgba(232, 184, 90, 0.18);
+}
+.field-line .field:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+.field-line .field-explain {
+  margin: 10px 2px 0;
+  font-size: 19px;
+  line-height: 1.45;
+  color: var(--cream);
+}
+.field-line .field-explain b {
+  margin-right: 2px;
+  font: 600 19px "Cinzel", serif;
+  letter-spacing: 0.04em;
+  color: var(--gold);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .field-line .field { transition: none; }
+}

@@ -182,3 +182,14 @@ Selim's **Puku** key already works in production for EduFlow (`School_Management
 - Whether journalctl hands-on is feasible safely (systemd container) — if not, fall back to the WSL practice card.
 - How to "reset" a broken machine mid-quest (e.g. re-run that quest's setup / recreate container and replay completed quests' end-state scripts).
 - Test approach (checks for each quest must be tested with a scripted correct solution and a wrong one, as Night Shift was).
+
+## 11. Art direction v2 (2026-12-20, after the first playtest)
+Selim's verdict on the slice: "feels like Roblox". New direction, chosen by him: **Torchlight-style stylized fantasy with heavier graphics.**
+- **Environment:** Quaternius Medieval Village MegaKit (CC0, PBR textures) assembled by a house builder on a 2 m grid; cobblestone square with a fountain, roads, grass with scatter, trees, fences, props (Quaternius Fantasy Props, CC0). Night: blue moonlight vs. warm lanterns/windows, mist, sky with stars and moon.
+- **Rendering:** post-processing (GTAO, bloom, SMAA, colour grade + vignette), soft shadows; quality presets Low/Medium/High (default High, target RX 6500 XT 1080p 60 fps).
+- **Characters:** faceted low-poly style from Selim's ChatGPT concept sheet ("8 playable character concepts"); turnarounds → TRELLIS image-to-3D (Hugging Face, Selim's free account, one character at a time) → Mixamo rig (Selim's login) → Universal Animation Library clips (CC0). Outfit/level progression later.
+- **Camera:** lower angle, smooth follow, wheel zoom, right-drag rotate; WASD camera-relative. (Supersedes the fixed camera in §3; default view stays readable with the terminal open.)
+- **HUD:** RPG look (wood/iron frames, gold trim, dark parchment, Cinzel + Inter), portrait medallions, XP bar + ranks, minimap, quest tracker scroll, Pip hint panel; 2D art (portraits, frames, icons) may come from ChatGPT later.
+- **Life:** wandering villagers, chimney smoke, fireflies, fountain spray, cloth sway, lantern flicker, synthesized night ambience and footsteps.
+- **Assets** are optimized (resized/JPEG) before shipping.
+Work split across 16 parallel agents (brief: `docs/agents/BRIEF.md`); the integrator wires modules into `World.ts`/`Hud.tsx` using `client/src/world/layout.ts`.

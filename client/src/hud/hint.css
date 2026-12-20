@@ -1,0 +1,73 @@
+/* Shared HUD palette from docs/agents/BRIEF.md; it lives here until the integrator hoists it into hud.css. */
+:root {
+  --ink: #0c0a08; --wood: #2a1d14; --wood-light: #4a3322; --iron: #3a3f47; --parchment: #2e2418;
+  --cream: #efe3c8; --muted: #b8a98a; --gold: #e8b85a; --ember: #ff9a3c; --moon: #9ab8ff;
+  --good: #7fcf8e; --bad: #e58a8a;
+}
+
+.pip-hint {
+  position: absolute; right: 16px; bottom: 16px; width: 360px;
+  box-sizing: border-box; padding: 12px 16px 16px;
+  font: 400 18px/1.5 "Inter", system-ui, sans-serif; color: var(--cream);
+  border: 3px solid transparent; border-radius: 6px;
+  background:
+    radial-gradient(130% 80% at 12% 0%, rgba(154, 184, 255, 0.09), transparent 55%) padding-box,
+    linear-gradient(180deg, #352a1d, var(--parchment) 45%, #251c12) padding-box,
+    linear-gradient(180deg, var(--wood-light), var(--wood)) border-box;
+  box-shadow:
+    0 0 0 1px var(--ink),
+    inset 0 0 0 1px rgba(232, 184, 90, 0.35),
+    inset 0 0 28px rgba(0, 0, 0, 0.45),
+    0 12px 30px rgba(0, 0, 0, 0.55);
+}
+/* Gold corner brackets just inside the trim. */
+.pip-hint::after {
+  content: ""; position: absolute; inset: 4px; pointer-events: none;
+  --c: rgba(232, 184, 90, 0.75);
+  background:
+    linear-gradient(var(--c) 0 0) left top / 14px 2px, linear-gradient(var(--c) 0 0) left top / 2px 14px,
+    linear-gradient(var(--c) 0 0) right top / 14px 2px, linear-gradient(var(--c) 0 0) right top / 2px 14px,
+    linear-gradient(var(--c) 0 0) left bottom / 14px 2px, linear-gradient(var(--c) 0 0) left bottom / 2px 14px,
+    linear-gradient(var(--c) 0 0) right bottom / 14px 2px, linear-gradient(var(--c) 0 0) right bottom / 2px 14px;
+  background-repeat: no-repeat;
+}
+
+.pip-hint header {
+  display: flex; align-items: center; gap: 10px;
+  margin-bottom: 10px; padding-bottom: 10px;
+  border-bottom: 1px solid;
+  border-image: linear-gradient(90deg, rgba(232, 184, 90, 0.5), rgba(232, 184, 90, 0.08)) 1;
+}
+.pip-hint .pip-lantern { flex: none; width: 46px; height: 46px; filter: drop-shadow(0 0 6px rgba(154, 184, 255, 0.3)); }
+.pip-hint .pip-name { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+.pip-hint .pip-name b { font: 600 21px/1.15 "Cinzel", serif; letter-spacing: 0.05em; color: var(--moon); }
+.pip-hint .pip-name small { font-size: 15px; line-height: 1.3; color: var(--muted); }
+.pip-hint .ai { margin-left: 6px; color: var(--moon); }
+.pip-hint p { margin: 0; }
+
+.pip-hint button { font: inherit; color: inherit; cursor: pointer; }
+.pip-hint button:focus-visible { outline: 2px solid var(--moon); outline-offset: 2px; }
+.pip-hint .cycle { display: flex; gap: 4px; }
+.pip-hint .cycle button,
+.pip-hint .close { display: grid; place-items: center; width: 32px; height: 32px; padding: 0; line-height: 1; border-radius: 4px; }
+.pip-hint .cycle button {
+  font-size: 13px; color: var(--cream);
+  border: 1px solid #555b65;
+  background: linear-gradient(180deg, #353a42, #23272d);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 1px 2px rgba(0, 0, 0, 0.5);
+}
+.pip-hint .cycle button:hover { border-color: var(--gold); color: var(--gold); }
+.pip-hint .close { font-size: 16px; color: var(--muted); border: 0; background: none; }
+.pip-hint .close:hover { color: var(--cream); }
+
+.pip-hint .more {
+  margin-top: 14px; min-height: 42px; padding: 8px 18px;
+  font-weight: 600; color: #e4ebff;
+  border: 1px solid rgba(154, 184, 255, 0.6); border-radius: 4px;
+  background: linear-gradient(180deg, #2b3753, #1c2439);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 2px 6px rgba(0, 0, 0, 0.45);
+}
+.pip-hint .more:hover { border-color: var(--moon); background: linear-gradient(180deg, #33426a, #212b45); }
+/* Revealing costs XP, so it wears warm "price" colours instead of Pip's blue. */
+.pip-hint .more.reveal { color: #ffe1bf; border-color: rgba(255, 154, 60, 0.6); background: linear-gradient(180deg, #4a2c15, #331f0f); }
+.pip-hint .more.reveal:hover { border-color: var(--ember); background: linear-gradient(180deg, #5a3519, #3d2512); }

@@ -6,3 +6,5 @@ data/
 test-results/
 playwright-report/
 e2e/screenshots/
+client/public/assets/village/
+client/public/assets/props/

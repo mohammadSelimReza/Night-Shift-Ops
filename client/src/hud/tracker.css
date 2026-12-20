@@ -1,0 +1,75 @@
+/* HUD palette from docs/agents/BRIEF.md (badge.css repeats it); drop both copies once hud.css carries it. */
+:root {
+  --ink: #0c0a08; --wood: #2a1d14; --wood-light: #4a3322; --iron: #3a3f47; --parchment: #2e2418;
+  --cream: #efe3c8; --muted: #b8a98a; --gold: #e8b85a; --ember: #ff9a3c; --moon: #9ab8ff;
+  --good: #7fcf8e; --bad: #e58a8a;
+}
+
+/* Quest scroll: dark parchment between two wooden rods, a thin gold trim inside. */
+.panel.tracker {
+  position: absolute; top: 232px; right: 16px; width: 340px;
+  box-sizing: border-box; padding: 22px 22px 20px;
+  font: 400 18px/1.4 "Inter", system-ui, sans-serif; color: var(--cream);
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .93 0 0 0 0 .85 0 0 0 0 .68 .09 0 0 0 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23g)'/%3E%3C/svg%3E"),
+    radial-gradient(130% 100% at 50% 30%, #3a2c1e 0%, var(--parchment) 55%, #1e1610 100%);
+  border: 1px solid #120d09; border-radius: 3px;
+  outline: 1px solid rgba(232, 184, 90, .3); outline-offset: -7px;
+  box-shadow: inset 0 0 30px rgba(0, 0, 0, .55), 0 10px 24px rgba(0, 0, 0, .55);
+  transition: border-color .4s, outline-color .4s, box-shadow .4s;
+}
+.panel.tracker::before, .panel.tracker::after {
+  content: ""; position: absolute; left: -8px; right: -8px; height: 12px; border-radius: 6px;
+  background:
+    linear-gradient(180deg, #e6c27c, #b8862f 55%, #6b4a1d) left / 11px 100% no-repeat,
+    linear-gradient(180deg, #e6c27c, #b8862f 55%, #6b4a1d) right / 11px 100% no-repeat,
+    linear-gradient(180deg, #70503a, var(--wood-light) 40%, #20160f);
+  box-shadow: 0 0 0 1px var(--ink), 0 3px 6px rgba(0, 0, 0, .55);
+}
+.panel.tracker::before { top: -6px; }
+.panel.tracker::after { bottom: -6px; }
+
+.tracker .eyebrow {
+  margin: 0; display: flex; align-items: center; gap: 10px;
+  font: 600 15px/1.2 "Inter", system-ui, sans-serif; letter-spacing: .14em; text-transform: uppercase;
+  color: var(--muted);
+}
+.tracker .eyebrow::after {
+  content: ""; flex: 1; height: 1px;
+  background: linear-gradient(90deg, currentColor, transparent); opacity: .5;
+}
+.tracker h3 {
+  margin: 6px 0 0;
+  font: 600 21px/1.25 "Cinzel", serif; letter-spacing: .03em;
+  color: var(--gold); text-shadow: 0 1px 0 rgba(0, 0, 0, .85);
+}
+.tracker h3::after {
+  content: ""; display: block; height: 9px; margin: 10px 0 2px;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M5 0l5 5-5 5-5-5z' fill='%23e8b85a'/%3E%3C/svg%3E") center / 9px 9px no-repeat,
+    linear-gradient(90deg, transparent, rgba(232, 184, 90, .5) 25%, rgba(232, 184, 90, .5) 75%, transparent) center / 100% 1px no-repeat;
+}
+
+.tracker ul { list-style: none; margin: 4px 0 0; padding: 0; }
+.tracker li { display: flex; gap: 12px; margin: 10px 0 0; line-height: 1.4; transition: color .4s; }
+.tracker li.done { color: var(--muted); }
+.tracker .mark {
+  flex: none; width: 18px; height: 18px; margin-top: 4px;
+  display: grid; place-items: center;
+  border: 2px solid rgba(184, 169, 138, .85); border-radius: 50%;
+  font-size: 0; /* the ○ glyph stays for screen readers; the border draws the ring */
+}
+.tracker li.done .mark {
+  border-color: transparent;
+  font-size: 18px; line-height: 1; color: var(--good);
+  text-shadow: 0 0 8px rgba(127, 207, 142, .6);
+}
+
+.panel.tracker.complete {
+  border-color: var(--gold);
+  outline-color: rgba(232, 184, 90, .55);
+  box-shadow:
+    inset 0 0 30px rgba(0, 0, 0, .55), 0 0 0 1px rgba(232, 184, 90, .35),
+    0 0 24px rgba(232, 184, 90, .16), 0 10px 24px rgba(0, 0, 0, .55);
+}
+.tracker.complete .eyebrow { color: var(--gold); }

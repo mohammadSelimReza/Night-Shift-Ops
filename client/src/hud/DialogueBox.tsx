@@ -1,8 +1,14 @@
 import { useEffect } from "react";
+import "@fontsource/cinzel/600.css";
+import "@fontsource/inter/400.css";
+import "@fontsource/inter/600.css";
 import type { GameStoreApi } from "../store/gameStore";
 import type { DialogueState } from "./dialogueReducer";
 import { isAnsweredCorrectly } from "./dialogueReducer";
+import { Portrait } from "./Portrait";
+import { portraitId } from "./portrait";
 import { TeachVisual } from "./visuals";
+import "./dialogue.css";
 
 export function DialogueBox({ store, d }: { store: GameStoreApi; d: DialogueState }) {
   const beat = d.beats[d.beat];
@@ -20,16 +26,19 @@ export function DialogueBox({ store, d }: { store: GameStoreApi; d: DialogueStat
 
   return (
     <section className="panel dialogue" aria-live="polite">
-      <div className="portrait">{beat.speaker[0]}</div>
+      <FrameCorners />
+      <div className="dlg-medallion">
+        <Portrait id={portraitId(beat.speaker)} name={beat.speaker} size={96} />
+      </div>
       <div className="dialogue-body">
-        <h3>{beat.speaker}</h3>
-        <p className="line">{beat.text}</p>
+        <h3 className="dlg-name">{beat.speaker}</h3>
+        <p className="line" key={d.beat}>{beat.text}</p>
         <TeachVisual visual={beat.visual} />
         {choice && (
           <div className="choice">
             <p className="prompt">{choice.prompt}</p>
             {choice.options.map((o, i) => (
-              <button key={i} className={`option ${d.picked === i ? (o.correct ? "right" : "wrong") : ""}`}
+              <button key={i} className={d.picked === i ? `option ${o.correct ? "right" : "wrong"}` : "option"}
                 disabled={d.picked !== undefined} onClick={() => store.dialogue({ type: "pick", index: i })}>
                 {o.text}
               </button>
@@ -44,9 +53,32 @@ export function DialogueBox({ store, d }: { store: GameStoreApi; d: DialogueStat
               {d.beat === d.beats.length - 1 ? "I'm ready" : "Continue ▸"}
             </button>
           )}
-          <span className="progress">{d.beat + 1}/{d.beats.length}</span>
+          {canContinue && <kbd className="dlg-key" aria-hidden="true">Enter</kbd>}
+          <span className="progress">
+            <span className="dlg-pips" aria-hidden="true">
+              {d.beats.map((_, i) => <i key={i} className={i < d.beat ? "done" : i === d.beat ? "on" : undefined} />)}
+            </span>
+            {d.beat + 1}/{d.beats.length}
+          </span>
         </div>
       </div>
     </section>
+  );
+}
+
+const CORNERS = ["tl", "tr", "bl", "br"] as const;
+
+/** One iron corner cap with a gold edge; CSS mirrors it into each corner. */
+function FrameCorners() {
+  return (
+    <>
+      {CORNERS.map((c) => (
+        <svg key={c} className={`dlg-corner ${c}`} viewBox="0 0 34 34" aria-hidden="true" focusable="false">
+          <path className="cap" d="M1.5 1.5H30L25 6.5H10A3.5 3.5 0 0 0 6.5 10V25L1.5 30Z" />
+          <path className="leaf" d="M12 9.5L14.5 12 12 14.5 9.5 12Z" />
+          <circle className="rivet" cx="4" cy="4" r="1.7" />
+        </svg>
+      ))}
+    </>
   );
 }

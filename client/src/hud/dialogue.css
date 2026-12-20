@@ -1,0 +1,327 @@
+/* Shared HUD palette (docs/agents/BRIEF.md). */
+:root {
+  --ink: #0c0a08; --wood: #2a1d14; --wood-light: #4a3322; --iron: #3a3f47; --parchment: #2e2418;
+  --cream: #efe3c8; --muted: #b8a98a; --gold: #e8b85a; --ember: #ff9a3c; --moon: #9ab8ff;
+  --good: #7fcf8e; --bad: #e58a8a;
+}
+
+/* Every selector starts with .panel.dialogue so it outranks the older hud.css rules, which load later. */
+.panel.dialogue {
+  --dlg-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.004 .19' numOctaves='3' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .02 0 0 0 0 .01 0 0 0 0 0 1.6 0 0 0 -.62'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+  --dlg-fibre: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='2' seed='9' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .42 0 0 0 0 .26 0 0 0 .5 -.18'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E");
+  --dlg-check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5l3.2 3.2L13 4.8' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --dlg-cross: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 4l8 8M12 4l-8 8' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E");
+
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 20px;
+  margin: 0 auto;
+  transform: none;
+  width: min(920px, calc(100% - 32px));
+  display: flex;
+  align-items: stretch;
+  gap: 0;
+  padding: 12px;
+  font-family: "Inter", system-ui, sans-serif;
+  font-size: 20px;
+  color: var(--cream);
+  border: 1px solid #060403;
+  border-radius: 6px;
+  background:
+    var(--dlg-grain),
+    linear-gradient(180deg, #3d2b1d 0%, var(--wood) 38%, #1d140d 100%);
+  box-shadow:
+    0 22px 48px rgba(0, 0, 0, 0.62),
+    0 3px 0 rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(255, 214, 150, 0.12),
+    inset 0 0 0 1px rgba(0, 0, 0, 0.55);
+  animation: dlg-open 200ms ease-out;
+}
+
+/* Thin gold trim running just inside the outer edge of the wood. */
+.panel.dialogue::before {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border: 1px solid rgba(232, 184, 90, 0.42);
+  border-radius: 3px;
+  pointer-events: none;
+}
+
+.panel.dialogue .dlg-corner {
+  position: absolute;
+  z-index: 2;
+  width: 34px;
+  height: 34px;
+  pointer-events: none;
+  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.6));
+}
+.panel.dialogue .dlg-corner.tl { top: -4px; left: -4px; }
+.panel.dialogue .dlg-corner.tr { top: -4px; right: -4px; transform: scaleX(-1); }
+.panel.dialogue .dlg-corner.bl { bottom: -4px; left: -4px; transform: scaleY(-1); }
+.panel.dialogue .dlg-corner.br { bottom: -4px; right: -4px; transform: scale(-1, -1); }
+.panel.dialogue .dlg-corner .cap { fill: var(--iron); stroke: var(--gold); stroke-width: 1; }
+.panel.dialogue .dlg-corner .leaf { fill: var(--gold); }
+.panel.dialogue .dlg-corner .rivet { fill: #d9b46a; stroke: #1a120c; stroke-width: 0.6; }
+
+.panel.dialogue .dlg-medallion {
+  flex: none;
+  width: 124px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 12px 4px 0 0;
+}
+
+/* The dark parchment page, set into the wood behind an iron band. */
+.panel.dialogue .dialogue-body {
+  position: static;
+  flex: 1;
+  min-width: 0;
+  max-height: calc(100vh - 120px);
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #5a616c transparent;
+  padding: 28px 26px 16px;
+  border: 2px solid var(--iron);
+  border-radius: 3px;
+  outline: 1px solid rgba(232, 184, 90, 0.38);
+  outline-offset: 2px;
+  background:
+    var(--dlg-fibre),
+    radial-gradient(ellipse 80% 90% at 45% 35%, #382b1d 0%, var(--parchment) 55%, #1f170f 100%);
+  box-shadow:
+    0 0 0 1px #070504,
+    inset 0 0 0 1px rgba(0, 0, 0, 0.55),
+    inset 0 3px 10px rgba(0, 0, 0, 0.55),
+    inset 0 0 28px rgba(0, 0, 0, 0.45);
+}
+
+/* Speaker name plate riding on the top edge of the frame. */
+.panel.dialogue .dlg-name {
+  position: absolute;
+  z-index: 3;
+  top: -18px;
+  left: 152px;
+  max-width: calc(100% - 200px);
+  margin: 0;
+  padding: 6px 30px 7px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font: 600 20px/1.2 "Cinzel", serif;
+  letter-spacing: 0.06em;
+  color: var(--gold);
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.85);
+  background: linear-gradient(180deg, #503826 0%, #2f2116 55%, #21170f 100%);
+  border: 1px solid rgba(232, 184, 90, 0.8);
+  border-radius: 3px;
+  box-shadow:
+    0 0 0 2px #120c08,
+    0 5px 12px rgba(0, 0, 0, 0.6),
+    inset 0 1px 0 rgba(255, 220, 160, 0.16),
+    inset 0 0 0 2px rgba(18, 12, 8, 0.6);
+}
+.panel.dialogue .dlg-name::before,
+.panel.dialogue .dlg-name::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  background: var(--gold);
+  transform: translateY(-50%) rotate(45deg);
+}
+.panel.dialogue .dlg-name::before { left: 11px; }
+.panel.dialogue .dlg-name::after { right: 11px; }
+
+.panel.dialogue .line {
+  margin: 0 0 14px;
+  font-size: 20px;
+  line-height: 1.5;
+  white-space: pre-line;
+  color: var(--cream);
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.5);
+  animation: dlg-fade 180ms ease-out;
+}
+
+.panel.dialogue .choice { margin: 4px 0 0; }
+.panel.dialogue .prompt {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 10px;
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: #f4e6c4;
+}
+.panel.dialogue .prompt::before {
+  content: "";
+  flex: none;
+  width: 18px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold));
+}
+
+.panel.dialogue .option {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  margin: 8px 0 0;
+  padding: 11px 16px;
+  text-align: left;
+  font: 400 19px/1.35 "Inter", system-ui, sans-serif;
+  color: var(--cream);
+  background: linear-gradient(180deg, rgba(24, 17, 11, 0.92), rgba(14, 10, 7, 0.92));
+  border: 1px solid #4b515b;
+  border-radius: 4px;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.55), 0 1px 0 rgba(255, 230, 180, 0.05);
+  cursor: pointer;
+  transition: border-color 150ms, background-color 150ms, box-shadow 150ms;
+}
+.panel.dialogue .option::before {
+  content: "";
+  flex: none;
+  width: 9px;
+  height: 9px;
+  margin: 0 3px;
+  border: 1px solid rgba(232, 184, 90, 0.75);
+  transform: rotate(45deg);
+}
+.panel.dialogue .option:hover:not(:disabled),
+.panel.dialogue .option:focus-visible {
+  outline: none;
+  border-color: var(--gold);
+  background: linear-gradient(180deg, rgba(80, 56, 38, 0.6), rgba(42, 29, 20, 0.6));
+  box-shadow: inset 3px 0 0 var(--gold), inset 0 0 0 1px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(232, 184, 90, 0.18);
+}
+.panel.dialogue .option:hover:not(:disabled)::before,
+.panel.dialogue .option:focus-visible::before { background: var(--gold); }
+.panel.dialogue .option:disabled { cursor: default; }
+.panel.dialogue .option:disabled:not(.right):not(.wrong) { opacity: 0.45; }
+.panel.dialogue .option.right,
+.panel.dialogue .option.wrong {
+  border-color: var(--state);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--state) 14%, #140e09), color-mix(in srgb, var(--state) 8%, #0e0a07));
+  box-shadow: inset 3px 0 0 var(--state), inset 0 0 0 1px rgba(0, 0, 0, 0.55);
+}
+.panel.dialogue .option.right { --state: var(--good); --icon: var(--dlg-check); }
+.panel.dialogue .option.wrong { --state: var(--bad); --icon: var(--dlg-cross); }
+.panel.dialogue .option.right::before,
+.panel.dialogue .option.wrong::before {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  border: 0;
+  transform: none;
+  background: var(--state);
+  mask: var(--icon) center / contain no-repeat;
+}
+
+.panel.dialogue .feedback {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 12px 0 0;
+  padding: 9px 14px;
+  font-size: 18px;
+  line-height: 1.45;
+  border-left: 3px solid currentColor;
+  border-radius: 0 4px 4px 0;
+  background: rgba(0, 0, 0, 0.28);
+}
+.panel.dialogue .feedback::before {
+  content: "";
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin-top: 4px;
+  background: currentColor;
+  mask: var(--icon) center / contain no-repeat;
+}
+.panel.dialogue .feedback.right { color: var(--good); --icon: var(--dlg-check); }
+.panel.dialogue .feedback.wrong { color: var(--bad); --icon: var(--dlg-cross); }
+
+.panel.dialogue .actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 18px;
+}
+.panel.dialogue .actions button {
+  min-height: 44px;
+  padding: 10px 22px;
+  font: 600 18px/1 "Cinzel", serif;
+  letter-spacing: 0.04em;
+  color: var(--cream);
+  border: 1px solid #5d646f;
+  border-radius: 4px;
+  background: linear-gradient(180deg, #4a5059 0%, #2e3238 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), inset 0 0 0 1px rgba(0, 0, 0, 0.45), 0 3px 8px rgba(0, 0, 0, 0.5);
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.8);
+  cursor: pointer;
+  transition: border-color 150ms, color 150ms, background-color 150ms;
+}
+.panel.dialogue .actions button:hover { border-color: var(--gold); color: #fff3da; }
+.panel.dialogue .actions .primary {
+  color: var(--gold);
+  border-color: rgba(232, 184, 90, 0.85);
+  background: linear-gradient(180deg, #5c412b 0%, #36251a 55%, #261a12 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 220, 160, 0.18),
+    inset 0 0 0 2px rgba(18, 12, 8, 0.7),
+    inset 0 0 0 3px rgba(232, 184, 90, 0.22),
+    0 3px 8px rgba(0, 0, 0, 0.55);
+}
+.panel.dialogue .actions .primary:hover {
+  color: #f6dca0;
+  background: linear-gradient(180deg, #6b4c32 0%, #3e2b1e 55%, #2a1d14 100%);
+}
+.panel.dialogue .actions button:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+.panel.dialogue .dlg-key {
+  padding: 4px 8px 3px;
+  font: 600 15px/1 "Inter", system-ui, sans-serif;
+  color: var(--muted);
+  border: 1px solid #5d646f;
+  border-bottom-width: 2px;
+  border-radius: 4px;
+  background: #19130d;
+}
+.panel.dialogue .progress {
+  order: -1;
+  margin-right: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font: 600 16px/1 "Cinzel", serif;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+.panel.dialogue .dlg-pips { display: inline-flex; gap: 7px; }
+.panel.dialogue .dlg-pips i {
+  width: 8px;
+  height: 8px;
+  border: 1px solid rgba(232, 184, 90, 0.55);
+  transform: rotate(45deg);
+}
+.panel.dialogue .dlg-pips i.done { background: rgba(232, 184, 90, 0.45); }
+.panel.dialogue .dlg-pips i.on { background: var(--gold); border-color: var(--gold); }
+
+@keyframes dlg-open { from { opacity: 0; transform: translateY(8px); } }
+@keyframes dlg-fade { from { opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .panel.dialogue { animation-name: dlg-fade; }
+  .panel.dialogue .option,
+  .panel.dialogue .actions button { transition: none; }
+}
+
+@media (max-width: 640px) {
+  .panel.dialogue .dlg-medallion { display: none; }
+  .panel.dialogue .dlg-name { left: 28px; max-width: calc(100% - 56px); }
+}

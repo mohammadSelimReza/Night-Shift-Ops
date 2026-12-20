@@ -1,0 +1,109 @@
+/* HUD palette from docs/agents/BRIEF.md (tracker.css repeats it); drop both copies once hud.css carries it. */
+:root {
+  --ink: #0c0a08; --wood: #2a1d14; --wood-light: #4a3322; --iron: #3a3f47; --parchment: #2e2418;
+  --cream: #efe3c8; --muted: #b8a98a; --gold: #e8b85a; --ember: #ff9a3c; --moon: #9ab8ff;
+  --good: #7fcf8e; --bad: #e58a8a;
+}
+
+.player-badge {
+  position: absolute; top: 16px; left: 16px;
+  box-sizing: border-box; width: 376px; height: 104px;
+  display: flex; align-items: center;
+  font-family: "Inter", system-ui, sans-serif; color: var(--cream);
+}
+.player-badge *, .player-badge *::before, .player-badge *::after { box-sizing: border-box; }
+.hud > .player-badge { pointer-events: none; }
+
+/* Brushed-iron ring with brass rivets; the Portrait inside brings its own gold rim. */
+.pb-medallion {
+  position: relative; z-index: 1; flex: none;
+  width: 104px; height: 104px; border-radius: 50%;
+  display: grid; place-items: center;
+  background:
+    radial-gradient(circle at 17.5% 17.5%, #e3c27c 0 1.5px, #7a5a26 2.5px, transparent 3px),
+    radial-gradient(circle at 82.5% 17.5%, #e3c27c 0 1.5px, #7a5a26 2.5px, transparent 3px),
+    radial-gradient(circle at 17.5% 82.5%, #e3c27c 0 1.5px, #7a5a26 2.5px, transparent 3px),
+    radial-gradient(circle at 82.5% 82.5%, #e3c27c 0 1.5px, #7a5a26 2.5px, transparent 3px),
+    conic-gradient(from 200deg, #22262c, #5b626c, #2c3137, #4b525c, #22262c, #565d67, #2a2e34, #22262c);
+  box-shadow:
+    0 0 0 1px var(--ink), 0 6px 18px rgba(0, 0, 0, .6),
+    inset 0 1px 1px rgba(255, 255, 255, .2), inset 0 -2px 3px rgba(0, 0, 0, .55);
+}
+
+/* Nameplate: dark wood in an iron frame, tucked under the medallion. */
+.pb-plate {
+  position: relative; flex: 1; min-width: 0; height: 88px;
+  margin-left: -28px; padding: 9px 20px 0 42px;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='120'%3E%3Cfilter id='w'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .45' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .62 0 0 0 0 .45 0 0 0 0 .3 .16 0 0 0 0'/%3E%3C/filter%3E%3Crect width='240' height='120' filter='url(%23w)'/%3E%3C/svg%3E"),
+    linear-gradient(180deg, #3b2a1d 0%, var(--wood) 45%, #1c140e 100%);
+  border: 1px solid var(--ink); border-radius: 0 8px 8px 0;
+  outline: 1px solid rgba(232, 184, 90, .3); outline-offset: -6px;
+  box-shadow:
+    inset 0 0 0 2px var(--iron), inset 0 0 0 3px rgba(12, 10, 8, .9),
+    inset 0 12px 20px rgba(0, 0, 0, .3), 0 6px 18px rgba(0, 0, 0, .55);
+}
+.pb-plate::after {
+  content: ""; position: absolute; inset: 4px; pointer-events: none;
+  background:
+    linear-gradient(var(--gold), var(--gold)) top right / 14px 2px,
+    linear-gradient(var(--gold), var(--gold)) top right / 2px 14px,
+    linear-gradient(var(--gold), var(--gold)) bottom right / 14px 2px,
+    linear-gradient(var(--gold), var(--gold)) bottom right / 2px 14px;
+  background-repeat: no-repeat;
+}
+.pb-name {
+  margin: 0;
+  font: 600 22px/1.15 "Cinzel", serif; letter-spacing: .05em;
+  color: var(--cream); text-shadow: 0 1px 0 rgba(0, 0, 0, .9);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.pb-meta { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin-top: 3px; }
+.pb-rank {
+  min-width: 0;
+  font: 600 17px/1.2 "Cinzel", serif; letter-spacing: .04em;
+  color: var(--gold); text-shadow: 0 1px 0 rgba(0, 0, 0, .9);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.pb-xp-text {
+  flex: none;
+  font: 600 16px/1.2 "Inter", system-ui, sans-serif; font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+
+/* XP bar: iron frame, diamond end caps, gold fill with quarter ticks. */
+.pb-xp {
+  position: relative; height: 14px; margin: 8px 4px 0; padding: 2px;
+  border-radius: 7px;
+  background: linear-gradient(180deg, #5a616b, var(--iron) 45%, #22262c);
+  box-shadow: 0 0 0 1px var(--ink), 0 1px 2px rgba(0, 0, 0, .6);
+}
+.pb-xp::before, .pb-xp::after {
+  content: ""; position: absolute; top: 50%; z-index: 1; width: 9px; height: 9px;
+  background: linear-gradient(135deg, #f3d491, #a8772d);
+  border: 1px solid var(--ink);
+  transform: translateY(-50%) rotate(45deg);
+}
+.pb-xp::before { left: -6px; }
+.pb-xp::after { right: -6px; }
+.pb-xp-track {
+  position: relative; display: block; height: 100%; border-radius: 5px; overflow: hidden;
+  background: #0b0907; box-shadow: inset 0 1px 3px rgba(0, 0, 0, .9);
+}
+.pb-xp-track::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(90deg,
+    transparent calc(25% - 1px), rgba(12, 10, 8, .6) calc(25% - 1px) 25%,
+    transparent 25% calc(50% - 1px), rgba(12, 10, 8, .6) calc(50% - 1px) 50%,
+    transparent 50% calc(75% - 1px), rgba(12, 10, 8, .6) calc(75% - 1px) 75%,
+    transparent 75%);
+}
+.pb-xp-fill {
+  display: block; height: 100%;
+  background: linear-gradient(180deg, #f6da97 0%, var(--gold) 40%, #b17c2c 100%);
+  box-shadow: inset 0 -1px 0 rgba(0, 0, 0, .25);
+  transition: width .6s ease-out;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pb-xp-fill { transition: none; }
+}
