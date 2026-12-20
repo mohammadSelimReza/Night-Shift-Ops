@@ -3,6 +3,7 @@ import type { Quest } from "../../shared/quest";
 export const testQuest = (over: Partial<Quest> = {}): Quest => ({
   id: "town-hall",
   region: "linux-town",
+  guild: "sysadmin",
   title: "New Faces",
   giver: { id: "mayor", name: "Mayor Odessa" },
   building: "town-hall",

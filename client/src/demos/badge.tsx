@@ -12,6 +12,7 @@ import { QuestTracker } from "../hud/QuestTracker";
 const quest: Quest = {
   id: "town-hall",
   region: "linux-town",
+  guild: "sysadmin",
   title: "New Faces in Town",
   giver: { id: "mayor", name: "Mayor Odessa" },
   building: "town-hall",
