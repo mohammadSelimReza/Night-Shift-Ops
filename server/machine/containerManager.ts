@@ -29,6 +29,10 @@ interface Options {
   checkTimeoutMs?: number;
 }
 
+const withTimeout = <T>(p: Promise<T>, ms: number) =>
+  Promise.race([p, new Promise<never>((_, reject) => setTimeout(() => reject(new Error("timeout")), ms).unref())]);
+
+const SHELL_LIVENESS_MS = 2000;
 const WORLD_READY = "/var/lib/dq/world-ready";
 const questScript = (questId: string, file: string) => `/opt/quest/${questId}/${file}`;
 
@@ -45,7 +49,7 @@ export class DockerMachine implements Machine {
   }
 
   async ensure(): Promise<void> {
-    await this.docker.ping().catch(() => {
+    await withTimeout(this.docker.ping(), 5000).catch(() => {
       throw new MachineError("Docker is not reachable", "Start Docker Desktop (or dockerd) and reload.");
     });
     const container = this.docker.getContainer(this.name);
@@ -82,13 +86,28 @@ export class DockerMachine implements Machine {
       AttachStderr: true,
     });
     const stream = (await exec.start({ hijack: true, stdin: true, Tty: true })) as Duplex;
+    stream.setEncoding("utf8");
     await exec.resize({ w: cols, h: rows }).catch(() => {});
+    let ended = false;
+    const exitHandlers: (() => void)[] = [];
+    // The attach stream does not always end when the container disappears, so also watch the exec itself.
+    const liveness = setInterval(() => {
+      exec.inspect().then((info) => { if (!info.Running) finish(); }, finish);
+    }, SHELL_LIVENESS_MS);
+    liveness.unref();
+    const finish = () => {
+      if (ended) return;
+      ended = true;
+      clearInterval(liveness);
+      exitHandlers.forEach((cb) => cb());
+    };
+    stream.on("end", finish).on("close", finish).on("error", finish);
     return {
-      write: (data) => stream.write(data),
-      resize: (c, r) => exec.resize({ w: c, h: r }).then(() => {}),
-      onData: (cb) => stream.on("data", (chunk: Buffer) => cb(chunk.toString("utf8"))),
-      onExit: (cb) => stream.on("end", cb),
-      close: () => stream.destroy(),
+      write: (data) => { if (!ended) stream.write(data); },
+      resize: (c, r) => exec.resize({ w: c, h: r }).then(() => {}, () => {}),
+      onData: (cb) => stream.on("data", cb),
+      onExit: (cb) => exitHandlers.push(cb),
+      close: () => { clearInterval(liveness); stream.destroy(); },
     };
   }
 
@@ -100,7 +119,15 @@ export class DockerMachine implements Machine {
       name: this.name,
       Image: this.image,
       Hostname: "linux-town",
-      HostConfig: { NetworkMode: "none", Memory: 1024 ** 3, NanoCpus: 1e9, PidsLimit: 256, Privileged: false },
+      HostConfig: {
+        NetworkMode: "none",
+        Memory: 1024 ** 3,
+        MemorySwap: 1024 ** 3,
+        NanoCpus: 1e9,
+        PidsLimit: 256,
+        Privileged: false,
+        CapDrop: ["NET_RAW", "MKNOD", "SETFCAP", "SYS_CHROOT", "NET_BIND_SERVICE"],
+      },
     });
     await container.start();
   }
@@ -117,6 +144,7 @@ export class DockerMachine implements Machine {
   private async run(cmd: string[], timeoutMs: number): Promise<number | null> {
     const exec = await this.docker.getContainer(this.name).exec({ Cmd: cmd, AttachStdout: true, AttachStderr: true });
     const stream = await exec.start({});
+    stream.on("error", () => {});
     stream.resume();
     const finished = new Promise<"done">((resolve) => stream.on("end", () => resolve("done")));
     const timedOut = new Promise<"timeout">((resolve) => setTimeout(() => resolve("timeout"), timeoutMs).unref());

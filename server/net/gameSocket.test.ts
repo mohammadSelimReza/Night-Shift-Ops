@@ -13,17 +13,20 @@ const F = path.join(import.meta.dirname, "../content/__fixtures__");
 let close: (() => Promise<void>) | undefined;
 afterEach(async () => { await close?.(); close = undefined; });
 
+let hub: Awaited<ReturnType<typeof startServer>>["hub"];
+
 async function boot(machine = new FakeMachine(), savePath = path.join(fs.mkdtempSync(path.join(os.tmpdir(), "dq-")), "save.json"), aiHint?: AiHint) {
   const server = await startServer({
-    port: 0, host: "127.0.0.1", machine, savePath, aiHint,
+    port: 0, host: "127.0.0.1", machine, savePath, aiHint, allowedOrigins: ["http://localhost:7200"],
     contentDir: path.join(F, "valid"), sandboxQuestDir: path.join(F, "sandbox"), checkDebounceMs: 20,
   });
   close = server.close;
+  hub = server.hub;
   return { machine, savePath, url: `ws://127.0.0.1:${server.port}` };
 }
 
-function connect(url: string) {
-  const ws = new WebSocket(url);
+function connect(url: string, origin?: string) {
+  const ws = new WebSocket(url, origin ? { origin } : {});
   const inbox: ServerMsg[] = [];
   ws.on("message", (m) => { try { inbox.push(JSON.parse(m.toString())); } catch {} });
   const opened = new Promise((r) => ws.on("open", r));
@@ -78,7 +81,7 @@ describe("game server", () => {
     const g = connect(`${url}/ws/game`);
     await g.opened;
     g.send({ t: "hello" });
-    expect(await g.next("machine")).toMatchObject({ state: "error", message: "Start Docker Desktop (or dockerd) and reload." });
+    expect(await g.next("machine")).toMatchObject({ state: "error", message: "Docker is not reachable. Start Docker Desktop (or dockerd) and reload." });
   });
 
   it("keeps progress across a reconnect and a restart", async () => {
@@ -136,5 +139,54 @@ describe("game server", () => {
     const g = await startDemo(url);
     g.send({ t: "hint", questId: "demo" });
     expect(await g.next("hint")).toMatchObject({ text: "nudge", source: "script" });
+  });
+
+  it("checks the machine again after an error instead of trusting an old 'ready'", async () => {
+    const { url, machine } = await boot();
+    const g = connect(`${url}/ws/game`);
+    await g.opened;
+    g.send({ t: "hello" });
+    await g.next("state");
+    machine.ensureError = new MachineError("Docker is not reachable", "Start Docker Desktop (or dockerd) and reload.");
+    await hub.restore(false);
+    const calls = machine.ensureCalls;
+    g.send({ t: "hello" });
+    await expect.poll(() => machine.ensureCalls).toBeGreaterThan(calls);
+  });
+
+  it("rebuilds the machine when the shell dies right after opening", async () => {
+    const { url, machine } = await boot();
+    const t = connect(`${url}/ws/terminal`);
+    await t.opened;
+    await expect.poll(() => machine.shells.length).toBe(1);
+    machine.exitShells();
+    await expect.poll(() => machine.recreates).toBe(1);
+  });
+
+  it("merges overlapping restores into one rebuild", async () => {
+    const { machine } = await boot();
+    machine.delayMs = 100;
+    let resets = 0;
+    hub.on("machineReset", () => resets++);
+    await Promise.all([hub.restore(true), hub.restore(false), hub.restore(false)]);
+    expect(machine.recreates).toBe(1);
+    expect(resets).toBe(1);
+  });
+
+  it("refuses sockets from other websites", async () => {
+    const { url } = await boot();
+    const evil = new WebSocket(`${url}/ws/terminal`, { origin: "https://evil.example" });
+    const outcome = await new Promise((r) => { evil.on("open", () => r("open")); evil.on("error", () => r("rejected")); });
+    expect(outcome).toBe("rejected");
+    const ok = connect(`${url}/ws/game`, "http://localhost:7200");
+    await ok.opened;
+  });
+
+  it("keeps hints working after a bad hint request", async () => {
+    const { url } = await boot();
+    const g = await startDemo(url);
+    g.send({ t: "hint", questId: "no-such-quest" });
+    g.send({ t: "hint", questId: "demo" });
+    expect(await g.next("hint")).toMatchObject({ text: "nudge" });
   });
 });

@@ -20,6 +20,8 @@ describe.skipIf(!dockerUp)("DockerMachine (needs Docker + dq-sandbox:dev)", () =
     expect(info.HostConfig.Memory).toBe(1024 ** 3);
     expect(info.HostConfig.PidsLimit).toBe(256);
     expect(info.HostConfig.Privileged).toBe(false);
+    expect(info.HostConfig.MemorySwap).toBe(1024 ** 3);
+    expect(info.HostConfig.CapDrop).toEqual(expect.arrayContaining(["NET_RAW", "MKNOD"]));
   });
 
   it("ensure is idempotent", async () => {
@@ -48,6 +50,16 @@ describe.skipIf(!dockerUp)("DockerMachine (needs Docker + dq-sandbox:dev)", () =
     shell.write("whoami\r");
     await expect.poll(() => out, { timeout: 5000 }).toContain("player");
     shell.close();
+  });
+
+  it("a shell survives its container vanishing: exit fires, resize does not throw", async () => {
+    const shell = await machine.openShell(80, 24);
+    let exited = false;
+    shell.onExit(() => (exited = true));
+    await docker.getContainer(NAME).remove({ force: true });
+    await expect.poll(() => exited, { timeout: 5000 }).toBe(true);
+    await expect(shell.resize(100, 30)).resolves.toBeUndefined();
+    await machine.ensure();
   });
 
   it("recreate gives a fresh machine with the world built", async () => {

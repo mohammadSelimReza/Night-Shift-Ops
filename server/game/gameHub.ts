@@ -27,6 +27,7 @@ export class GameHub extends EventEmitter {
   private readonly limiter = new RateLimiter(6);
   private machineReady: Promise<boolean> | null = null;
   private hints: Promise<void> = Promise.resolve();
+  private restoring: { promise: Promise<void>; rebuild: boolean } | null = null;
   private readonly session: Session;
   private readonly store: SaveStore;
   private readonly machine: Machine;
@@ -36,7 +37,11 @@ export class GameHub extends EventEmitter {
 
   constructor(opts: GameHubOptions) {
     super();
-    ({ session: this.session, store: this.store, machine: this.machine, quests: this.quests, aiHint: this.aiHint } = opts);
+    this.session = opts.session;
+    this.store = opts.store;
+    this.machine = opts.machine;
+    this.quests = opts.quests;
+    this.aiHint = opts.aiHint;
     this.scheduler = new CheckScheduler(() => this.runChecks(), opts.debounceMs);
   }
 
@@ -49,7 +54,7 @@ export class GameHub extends EventEmitter {
   ready(): Promise<boolean> {
     this.machineReady ??= this.machine.ensure().then(
       () => true,
-      (err) => { this.machineReady = null; this.reportMachineError(err); return false; },
+      (err) => { this.reportMachineError(err); return false; },
     );
     return this.machineReady;
   }
@@ -66,10 +71,12 @@ export class GameHub extends EventEmitter {
       case "teachDone":
         this.session.teachDone(msg.questId);
         this.save();
-        if ((await this.ready()) && this.session.activeQuestId() === msg.questId) await this.setup(msg.questId);
+        if ((await this.ready()) && this.session.activeQuestId() === msg.questId) {
+          await this.machine.runSetup(msg.questId).catch((err) => this.reportMachineError(err));
+        }
         return;
       case "hint":
-        this.hints = this.hints.then(() => this.giveHint(msg.questId, reply));
+        this.hints = this.hints.then(() => this.giveHint(msg.questId, reply)).catch(() => {});
         return this.hints;
       case "restoreMachine":
         await this.restore(true);
@@ -82,14 +89,25 @@ export class GameHub extends EventEmitter {
     if (data.includes("\r") && this.session.activeQuestId()) this.scheduler.poke();
   }
 
-  /** Brings the machine back after the shell died; `rebuild` wipes it first. */
-  async restore(rebuild: boolean): Promise<void> {
+  /** Brings the machine back. Overlapping calls share one run; a rebuild request upgrades a pending plain restore. */
+  restore(rebuild: boolean): Promise<void> {
+    if (this.restoring && (this.restoring.rebuild || !rebuild)) return this.restoring.promise;
+    const previous = this.restoring?.promise ?? Promise.resolve();
+    const promise = previous.then(() => this.runRestore(rebuild)).finally(() => {
+      if (this.restoring?.promise === promise) this.restoring = null;
+    });
+    this.restoring = { promise, rebuild };
+    return promise;
+  }
+
+  private async runRestore(rebuild: boolean): Promise<void> {
     this.broadcast({ t: "machine", state: "restarting" });
     try {
       if (rebuild) await this.machine.recreate();
       else await this.machine.ensure();
+      this.machineReady = Promise.resolve(true);
       const active = this.session.activeQuestId();
-      if (active) await this.setup(active);
+      if (active) await this.machine.runSetup(active);
       this.broadcast({ t: "machine", state: "ready" });
       this.emit("machineReset");
     } catch (err) {
@@ -123,10 +141,6 @@ export class GameHub extends EventEmitter {
     }
   }
 
-  private async setup(questId: string): Promise<void> {
-    await this.machine.runSetup(questId);
-  }
-
   private async runChecks(): Promise<void> {
     const id = this.session.activeQuestId();
     if (!id) return;
@@ -139,8 +153,10 @@ export class GameHub extends EventEmitter {
     if (outcome.completed) this.broadcast({ t: "questComplete", questId: id, xpGained: outcome.xpGained, clue: quest.clue });
   }
 
-  private reportMachineError(err: unknown): void {
-    const message = err instanceof MachineError ? err.hint : "The machine stopped unexpectedly. Use 'Restore machine'.";
+  /** Tells every client what went wrong and how to fix it; the next ready() checks the machine again. */
+  reportMachineError(err: unknown): void {
+    this.machineReady = null;
+    const message = err instanceof MachineError ? `${err.message}. ${err.hint}` : "The machine stopped unexpectedly. Use 'Restore machine'.";
     this.broadcast({ t: "machine", state: "error", message });
   }
 

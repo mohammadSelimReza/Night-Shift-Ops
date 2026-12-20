@@ -20,6 +20,8 @@ export interface ServerOptions {
   staticDir?: string;
   checkDebounceMs?: number;
   aiHint?: AiHint;
+  /** Browser origins allowed to open sockets; requests without an Origin header (local tools) are allowed. */
+  allowedOrigins: string[];
 }
 
 export async function startServer(opts: ServerOptions): Promise<{ port: number; close(): Promise<void>; hub: GameHub }> {
@@ -39,6 +41,8 @@ export async function startServer(opts: ServerOptions): Promise<{ port: number; 
   sockets["/ws/game"].on("connection", (ws) => attachGameSocket(ws, hub));
   sockets["/ws/terminal"].on("connection", (ws) => attachTerminalSocket(ws, hub, opts.machine));
   server.on("upgrade", (req, socket, head) => {
+    const origin = req.headers.origin;
+    if (origin && !opts.allowedOrigins.includes(origin)) return socket.destroy();
     const wss = sockets[new URL(req.url ?? "", "http://x").pathname as keyof typeof sockets];
     if (!wss) return socket.destroy();
     wss.handleUpgrade(req, socket, head, (ws) => wss.emit("connection", ws, req));
