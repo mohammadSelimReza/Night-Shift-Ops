@@ -19,3 +19,4 @@ function App() {
 }
 
 createRoot(document.getElementById("hud")!).render(<App />);
+requestAnimationFrame(() => document.getElementById("boot")?.remove());
