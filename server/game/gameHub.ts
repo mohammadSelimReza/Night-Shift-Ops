@@ -5,22 +5,39 @@ import { MachineError, type Machine } from "../machine/containerManager";
 import { CheckScheduler } from "../net/checkScheduler";
 import type { SaveStore } from "./saveStore";
 import type { Session } from "./session";
+import type { HintInput } from "../ai/hintPrompt";
+import { RateLimiter } from "../ai/rateLimit";
+import { TerminalHistory } from "./terminalHistory";
+
+export type AiHint = (input: HintInput) => Promise<string>;
+
+export interface GameHubOptions {
+  session: Session;
+  store: SaveStore;
+  machine: Machine;
+  quests: Quest[];
+  debounceMs?: number;
+  aiHint?: AiHint;
+}
 
 /** Connects the session, the player's machine and every open socket. */
 export class GameHub extends EventEmitter {
   private readonly clients = new Set<(m: ServerMsg) => void>();
   private readonly scheduler: CheckScheduler;
+  private readonly limiter = new RateLimiter(6);
   private machineReady: Promise<boolean> | null = null;
+  private hints: Promise<void> = Promise.resolve();
+  private readonly session: Session;
+  private readonly store: SaveStore;
+  private readonly machine: Machine;
+  private readonly quests: Quest[];
+  private readonly aiHint?: AiHint;
+  readonly history = new TerminalHistory();
 
-  constructor(
-    private readonly session: Session,
-    private readonly store: SaveStore,
-    private readonly machine: Machine,
-    private readonly quests: Quest[],
-    debounceMs?: number,
-  ) {
+  constructor(opts: GameHubOptions) {
     super();
-    this.scheduler = new CheckScheduler(() => this.runChecks(), debounceMs);
+    ({ session: this.session, store: this.store, machine: this.machine, quests: this.quests, aiHint: this.aiHint } = opts);
+    this.scheduler = new CheckScheduler(() => this.runChecks(), opts.debounceMs);
   }
 
   addClient(send: (m: ServerMsg) => void): () => void {
@@ -51,12 +68,9 @@ export class GameHub extends EventEmitter {
         this.save();
         if ((await this.ready()) && this.session.activeQuestId() === msg.questId) await this.setup(msg.questId);
         return;
-      case "hint": {
-        const hint = this.session.nextHint(msg.questId);
-        this.save();
-        reply({ t: "hint", questId: msg.questId, level: hint.level, text: hint.text, source: "script" });
-        return;
-      }
+      case "hint":
+        this.hints = this.hints.then(() => this.giveHint(msg.questId, reply));
+        return this.hints;
       case "restoreMachine":
         await this.restore(true);
         return;
@@ -64,6 +78,7 @@ export class GameHub extends EventEmitter {
   }
 
   onTerminalInput(data: string): void {
+    this.history.input(data);
     if (data.includes("\r") && this.session.activeQuestId()) this.scheduler.poke();
   }
 
@@ -79,6 +94,32 @@ export class GameHub extends EventEmitter {
       this.emit("machineReset");
     } catch (err) {
       this.reportMachineError(err);
+    }
+  }
+
+  /** Hints are answered one at a time so rapid requests arrive in ladder order. */
+  private async giveHint(questId: string, reply: (m: ServerMsg) => void): Promise<void> {
+    const hint = this.session.nextHint(questId);
+    this.save();
+    const ai = await this.askAi(questId, hint.level);
+    reply({ t: "hint", questId, level: hint.level, text: ai ?? hint.text, source: ai ? "ai" : "script" });
+  }
+
+  /** AI hint for ladder levels 1-3; null means use the scripted hint. */
+  private async askAi(questId: string, level: number): Promise<string | null> {
+    if (!this.aiHint || level > 3 || !this.limiter.allow()) return null;
+    const quest = this.session.quest(questId);
+    const done = this.session.snapshot().quests[questId].objectivesDone;
+    try {
+      return await this.aiHint({
+        quest,
+        level: level as 1 | 2 | 3,
+        openObjectives: quest.objectives.filter((o) => !done.includes(o.id)),
+        recentCommands: this.history.commands(),
+        recentOutput: this.history.output(),
+      });
+    } catch {
+      return null;
     }
   }
 

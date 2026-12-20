@@ -7,14 +7,15 @@ import { startServer } from "../app";
 import { FakeMachine } from "./fakeMachine";
 import { MachineError } from "../machine/containerManager";
 import type { ServerMsg } from "../../shared/protocol";
+import type { AiHint } from "../game/gameHub";
 
 const F = path.join(import.meta.dirname, "../content/__fixtures__");
 let close: (() => Promise<void>) | undefined;
 afterEach(async () => { await close?.(); close = undefined; });
 
-async function boot(machine = new FakeMachine(), savePath = path.join(fs.mkdtempSync(path.join(os.tmpdir(), "dq-")), "save.json")) {
+async function boot(machine = new FakeMachine(), savePath = path.join(fs.mkdtempSync(path.join(os.tmpdir(), "dq-")), "save.json"), aiHint?: AiHint) {
   const server = await startServer({
-    port: 0, host: "127.0.0.1", machine, savePath,
+    port: 0, host: "127.0.0.1", machine, savePath, aiHint,
     contentDir: path.join(F, "valid"), sandboxQuestDir: path.join(F, "sandbox"), checkDebounceMs: 20,
   });
   close = server.close;
@@ -104,5 +105,36 @@ describe("game server", () => {
     await expect.poll(() => machine.shells.length).toBe(1);
     machine.exitShells();
     await expect.poll(() => machine.shells.length).toBe(2);
+  });
+
+  it("uses the scripted hint when AI is off", async () => {
+    const { url } = await boot();
+    const g = await startDemo(url);
+    g.send({ t: "hint", questId: "demo" });
+    expect(await g.next("hint")).toMatchObject({ level: 1, text: "nudge", source: "script" });
+  });
+
+  it("asks the AI with the player's recent commands for levels 1-3, scripted reveal at 4", async () => {
+    const seen: any[] = [];
+    const ai: AiHint = async (input) => { seen.push(input); return `AI hint ${input.level}`; };
+    const { url } = await boot(undefined, undefined, ai);
+    const g = await startDemo(url);
+    const t = connect(`${url}/ws/terminal`);
+    await t.opened;
+    t.send({ t: "in", data: "groupadd ops\r" });
+    for (let i = 0; i < 4; i++) g.send({ t: "hint", questId: "demo" });
+    await expect.poll(() => g.inbox.filter((m) => m.t === "hint").length).toBe(4);
+    const hints = g.inbox.filter((m) => m.t === "hint") as Extract<ServerMsg, { t: "hint" }>[];
+    expect(hints.map((h) => h.source)).toEqual(["ai", "ai", "ai", "script"]);
+    expect(hints[3].text).toBe("reveal");
+    expect(seen[0].recentCommands).toContain("groupadd ops");
+    expect(seen[0].openObjectives.map((o: any) => o.id)).toEqual(["one", "two"]);
+  });
+
+  it("falls back to the scripted hint when the AI fails", async () => {
+    const { url } = await boot(undefined, undefined, async () => { throw new Error("down"); });
+    const g = await startDemo(url);
+    g.send({ t: "hint", questId: "demo" });
+    expect(await g.next("hint")).toMatchObject({ text: "nudge", source: "script" });
   });
 });

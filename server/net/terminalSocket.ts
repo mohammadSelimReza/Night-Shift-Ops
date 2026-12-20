@@ -11,7 +11,10 @@ export function attachTerminalSocket(ws: WebSocket, hub: GameHub, machine: Machi
   const open = async () => {
     if (closed || !(await hub.ready())) return;
     shell = await machine.openShell(size.cols, size.rows);
-    shell.onData((s) => ws.readyState === ws.OPEN && ws.send(s));
+    shell.onData((s) => {
+      hub.history.output(s);
+      if (ws.readyState === ws.OPEN) ws.send(s);
+    });
     shell.onExit(async () => {
       if (closed) return;
       shell = null;

@@ -6,7 +6,7 @@ import type { Machine } from "./machine/containerManager";
 import { loadQuests } from "./content/loadQuests";
 import { SaveStore } from "./game/saveStore";
 import { Session } from "./game/session";
-import { GameHub } from "./game/gameHub";
+import { GameHub, type AiHint } from "./game/gameHub";
 import { attachGameSocket } from "./net/gameSocket";
 import { attachTerminalSocket } from "./net/terminalSocket";
 
@@ -19,12 +19,13 @@ export interface ServerOptions {
   savePath: string;
   staticDir?: string;
   checkDebounceMs?: number;
+  aiHint?: AiHint;
 }
 
 export async function startServer(opts: ServerOptions): Promise<{ port: number; close(): Promise<void>; hub: GameHub }> {
   const quests = loadQuests(opts.contentDir, opts.sandboxQuestDir);
   const store = new SaveStore(opts.savePath);
-  const hub = new GameHub(new Session(quests, store.load()), store, opts.machine, quests, opts.checkDebounceMs);
+  const hub = new GameHub({ session: new Session(quests, store.load()), store, machine: opts.machine, quests, debounceMs: opts.checkDebounceMs, aiHint: opts.aiHint });
 
   const app = express();
   app.get("/api/health", (_req, res) => { res.json({ ok: true }); });
