@@ -49,6 +49,7 @@ export function Hud({ store, minimap, loading }: HudProps) {
   const changeVolume = (v: number) => {
     setVolume(v);
     try { localStorage.setItem(VOLUME_KEY, String(v)); } catch { /* private mode */ }
+    window.dispatchEvent(new CustomEvent("dq-volume", { detail: v }));
   };
 
   return (

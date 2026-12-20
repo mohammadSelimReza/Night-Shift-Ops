@@ -7,7 +7,7 @@ import { nextCharacter, saveCharacter, savedCharacter } from "./characters";
 import { createJump } from "./jump";
 import { createKeyboard, isTyping, pickGroundPoint } from "./input";
 import { buildLandmark, LANDMARK_SPECS, type LandmarkId } from "./landmarks";
-import { LANDMARK_SITES, PAVED, TOWN_RADIUS, VILLAGER_ROUTES, toWorld, type Site } from "./layout";
+import { LANDMARK_SITES, PAVED, TOWN_RADIUS, VILLAGER_ROUTES, insideRect, toWorld, type Site } from "./layout";
 import { createCelebration, createClickRing } from "./markers";
 import { createNpc, type Npc } from "./npc";
 import { createPip } from "./pip";
@@ -18,6 +18,8 @@ import { cameraRelative, createRpgCamera } from "./rpgCamera";
 import { createSky } from "./sky";
 import { dressTown } from "./townDressing";
 import { createVillagers } from "./villagers";
+import { createAmbience, createStepCadence } from "../audio/ambience";
+
 
 const MOON_DIR = new THREE.Vector3(-0.45, 0.75, -0.5).normalize();
 const GLOW = { dim: 0.18, lit: 1.25 };
@@ -140,6 +142,16 @@ export async function createWorld(canvas: HTMLCanvasElement, store: GameStoreApi
   rpg.snap(body.position);
   const postfx = createPostFX(renderer, scene, rpg.camera, quality);
   const keyboard = createKeyboard();
+  const ambience = createAmbience();
+  const cadence = createStepCadence(0.42);
+  const savedVolume = (() => { try { return Number(localStorage.getItem("dq.volume") ?? 0.7); } catch { return 0.7; } })();
+  ambience.setVolume(savedVolume);
+  ambience.setFountain(0, 0);
+  const startAudio = () => { ambience.start(); };
+  const onVolume = (e: Event) => ambience.setVolume((e as CustomEvent<number>).detail);
+  window.addEventListener("pointerdown", startAudio, { once: true });
+  window.addEventListener("keydown", startAudio, { once: true });
+  window.addEventListener("dq-volume", onVolume);
   const prompt = createTalkPrompt();
 
   const questFor = (view: GameView, building: string) => view.quests.find((q) => q.building === building);
@@ -228,6 +240,10 @@ export async function createWorld(canvas: HTMLCanvasElement, store: GameStoreApi
     const moving = mover.update(dt, dir, view.dialogue !== null);
     body.position.y = jump.update(dt);
     if (!jump.airborne()) player.play(moving ? "Walking_A" : "Idle");
+    ambience.setListener(body.position.x, body.position.z);
+    if (cadence.update(dt, moving && !jump.airborne())) {
+      ambience.step(PAVED.some((r) => insideRect(body.position.x, body.position.z, r)) ? "stone" : "grass");
+    }
     player.update(dt);
     npcs.forEach((n) => n.update(dt));
     villagers.update(dt);
@@ -267,6 +283,8 @@ export async function createWorld(canvas: HTMLCanvasElement, store: GameStoreApi
       keyboard.dispose();
       prompt.dispose();
       villagers.dispose();
+      ambience.dispose();
+      window.removeEventListener("dq-volume", onVolume);
       postfx.dispose();
       sky.dispose();
       window.removeEventListener("keydown", onKey);

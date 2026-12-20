@@ -132,3 +132,203 @@ export function createStepCadence(interval = 0.4) {
     },
   };
 }
+
+export interface Ambience {
+  start(): Promise<void>;
+  setVolume(v: number): void;
+  setListener(x: number, z: number): void;
+  setFountain(x: number, z: number): void;
+  step(surface?: Surface): void;
+  mute(m: boolean): void;
+  dispose(): void;
+}
+
+interface Graph {
+  ctx: AudioContext;
+  master: GainNode;
+  noise: AudioBuffer;
+  fountainGain: GainNode;
+  fountainPan: StereoPannerNode;
+  nextCluster: number;
+}
+
+const GLIDE = 0.15;
+const FADE_IN = 0.6;
+const MIN_STEP_GAP = 0.1;
+const SCHEDULE_MS = 250;
+const LEVEL = { wind: 0.1, fountain: 0.22, cricket: 0.05, step: 0.35 };
+
+const finite = (...v: number[]) => v.every(Number.isFinite);
+
+function noiseBuffer(ctx: AudioContext, seconds = 2): AudioBuffer {
+  const buffer = ctx.createBuffer(1, Math.floor(ctx.sampleRate * seconds), ctx.sampleRate);
+  const data = buffer.getChannelData(0);
+  const rand = mulberry32(42);
+  for (let i = 0; i < data.length; i++) data[i] = rand() * 2 - 1;
+  return buffer;
+}
+
+function loopNoise(g: Pick<Graph, "ctx" | "noise">, filter: BiquadFilterType, freq: number, q: number): { out: AudioNode; filter: BiquadFilterNode } {
+  const src = g.ctx.createBufferSource();
+  src.buffer = g.noise;
+  src.loop = true;
+  const f = g.ctx.createBiquadFilter();
+  f.type = filter;
+  f.frequency.value = freq;
+  f.Q.value = q;
+  src.connect(f);
+  src.start();
+  return { out: f, filter: f };
+}
+
+/** Night ambience: wind, a distance-mixed fountain, cricket clusters and footsteps — all synthesized. */
+export function createAmbience(): Ambience {
+  let volume = 0.7;
+  let muted = false;
+  let disposed = false;
+  let graph: Graph | null = null;
+  let starting: Promise<void> | null = null;
+  let timer: ReturnType<typeof setInterval> | null = null;
+  let lastStep = -Infinity;
+  const listener: Point = { x: 0, z: 0 };
+  const fountain: Point = { x: 0, z: 0 };
+  const rand = mulberry32(7);
+
+  const glide = (param: AudioParam, value: number) => {
+    if (!graph) return;
+    param.cancelScheduledValues(graph.ctx.currentTime);
+    param.setTargetAtTime(value, graph.ctx.currentTime, GLIDE);
+  };
+  const applyVolume = () => graph && glide(graph.master.gain, muted ? 0 : volume);
+  const applyFountain = () => {
+    if (!graph) return;
+    const mix = fountainMix(listener, fountain);
+    glide(graph.fountainGain.gain, mix.gain * LEVEL.fountain);
+    glide(graph.fountainPan.pan, mix.pan);
+  };
+
+  const scheduleCrickets = () => {
+    if (!graph || disposed) return;
+    const { ctx, master } = graph;
+    while (graph.nextCluster < ctx.currentTime + 1) {
+      const cluster = planCricketCluster(rand, Math.max(graph.nextCluster, ctx.currentTime + 0.05));
+      const osc = ctx.createOscillator();
+      osc.type = "sine";
+      osc.frequency.value = cluster.freq;
+      const env = ctx.createGain();
+      env.gain.setValueAtTime(0, cluster.start);
+      for (const p of cluster.pulses) {
+        env.gain.setValueAtTime(0, p.on);
+        env.gain.linearRampToValueAtTime(cluster.level * LEVEL.cricket, p.peak);
+        env.gain.linearRampToValueAtTime(0, p.off);
+      }
+      const pan = ctx.createStereoPanner();
+      pan.pan.value = cluster.pan;
+      osc.connect(env).connect(pan).connect(master);
+      osc.start(cluster.start);
+      osc.stop(cluster.end + 0.05);
+      graph.nextCluster = cluster.next;
+    }
+  };
+
+  const build = (ctx: AudioContext): Graph => {
+    const master = ctx.createGain();
+    master.connect(ctx.destination);
+    const base = { ctx, noise: noiseBuffer(ctx) };
+    const wind = loopNoise(base, "lowpass", 420, 0.5);
+    const windGain = ctx.createGain();
+    windGain.gain.value = LEVEL.wind;
+    const lfo = ctx.createOscillator();
+    lfo.frequency.value = 0.07;
+    const lfoDepth = ctx.createGain();
+    lfoDepth.gain.value = LEVEL.wind * 0.5;
+    lfo.connect(lfoDepth).connect(windGain.gain);
+    lfo.start();
+    wind.out.connect(windGain).connect(master);
+    const water = loopNoise(base, "bandpass", 1100, 0.7);
+    const fountainGain = ctx.createGain();
+    fountainGain.gain.value = 0;
+    const fountainPan = ctx.createStereoPanner();
+    water.out.connect(fountainGain).connect(fountainPan).connect(master);
+    return { ...base, master, fountainGain, fountainPan, nextCluster: ctx.currentTime + 0.5 };
+  };
+
+  const playStep = (surface: Surface) => {
+    if (!graph) return;
+    const { ctx, master, noise } = graph;
+    const s = footstepSound(surface, rand);
+    const t = ctx.currentTime;
+    const src = ctx.createBufferSource();
+    src.buffer = noise;
+    const band = ctx.createBiquadFilter();
+    band.type = "bandpass";
+    band.frequency.value = s.freq;
+    band.Q.value = s.q;
+    const env = ctx.createGain();
+    env.gain.setValueAtTime(0, t);
+    env.gain.linearRampToValueAtTime(s.gain * LEVEL.step, t + s.attack);
+    env.gain.setTargetAtTime(0, t + s.attack, s.decay / 3);
+    src.connect(band).connect(env).connect(master);
+    src.start(t);
+    src.stop(t + s.attack + s.decay * 4);
+    const thud = ctx.createOscillator();
+    thud.frequency.value = s.thudFreq;
+    const thudEnv = ctx.createGain();
+    thudEnv.gain.setValueAtTime(0, t);
+    thudEnv.gain.linearRampToValueAtTime(s.thudGain * LEVEL.step, t + 0.004);
+    thudEnv.gain.setTargetAtTime(0, t + 0.004, s.thudDecay / 3);
+    thud.connect(thudEnv).connect(master);
+    thud.start(t);
+    thud.stop(t + s.thudDecay * 4);
+  };
+
+  return {
+    start() {
+      if (disposed) return Promise.resolve();
+      starting ??= (async () => {
+        const ctx = new AudioContext();
+        graph = build(ctx);
+        await ctx.resume();
+        if (disposed) return;
+        graph.master.gain.setValueAtTime(0, ctx.currentTime);
+        graph.master.gain.setTargetAtTime(muted ? 0 : volume, ctx.currentTime, FADE_IN);
+        applyFountain();
+        scheduleCrickets();
+        timer = setInterval(scheduleCrickets, SCHEDULE_MS);
+      })();
+      return starting;
+    },
+    setVolume(v) {
+      if (!Number.isFinite(v)) return;
+      volume = Math.min(1, Math.max(0, v));
+      applyVolume();
+    },
+    setListener(x, z) {
+      if (!finite(x, z)) return;
+      Object.assign(listener, { x, z });
+      applyFountain();
+    },
+    setFountain(x, z) {
+      if (!finite(x, z)) return;
+      Object.assign(fountain, { x, z });
+      applyFountain();
+    },
+    step(surface = "stone") {
+      if (!graph || disposed || muted) return;
+      const t = graph.ctx.currentTime;
+      if (t - lastStep < MIN_STEP_GAP) return;
+      lastStep = t;
+      playStep(surface);
+    },
+    mute(m) {
+      muted = m;
+      applyVolume();
+    },
+    dispose() {
+      disposed = true;
+      if (timer) clearInterval(timer);
+      timer = null;
+      graph?.ctx.close();
+    },
+  };
+}
