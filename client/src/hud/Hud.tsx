@@ -41,6 +41,7 @@ export function Hud({ store }: { store: GameStoreApi }) {
       {view.dialogue && <DialogueBox store={store} d={view.dialogue} />}
       <TerminalPanel open={view.terminalOpen && !view.dialogue} onClose={() => store.setTerminalOpen(false)} />
       <Toasts toasts={view.toasts} />
+      <footer className="copyright">© 2026 Selim Reza · All rights reserved</footer>
     </div>
   );
 }

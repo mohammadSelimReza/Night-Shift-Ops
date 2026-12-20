@@ -1,0 +1,9 @@
+node_modules
+client/dist
+data
+.env
+.git
+.superpowers
+test-results
+playwright-report
+e2e/screenshots

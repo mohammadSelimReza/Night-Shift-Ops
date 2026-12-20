@@ -35,3 +35,7 @@ rm -f data/save.json && docker rm -f dq-player
 Layout: `shared/` types · `server/` game server · `client/` 3D world + HUD · `content/` quests (YAML) · `sandbox/` the player's Linux machine and quest checks · `docs/` design and plans.
 
 Assets: KayKit by Kay Lousberg (CC0) — see `client/public/assets/LICENSES.md`.
+
+## Copyright
+
+© 2026 Selim Reza. All rights reserved. The code is public to read, but you may not copy, modify, host or reuse it without written permission. See [LICENSE](LICENSE). Third-party art keeps its own CC0 licence.

@@ -14,7 +14,7 @@ const extraOrigins = (process.env.DQ_ORIGINS ?? "").split(",").map((o) => o.trim
 const { port } = await startServer({
   port: PORT,
   allowedOrigins: [...origins, ...extraOrigins],
-  host: "127.0.0.1",
+  host: process.env.HOST || "127.0.0.1",
   machine: new DockerMachine({ name: process.env.DQ_CONTAINER || "dq-player" }),
   contentDir: path.join(root, "content/linux-town"),
   sandboxQuestDir: path.join(root, "sandbox/quests"),

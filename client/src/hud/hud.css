@@ -72,3 +72,4 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .talk-prompt { position: fixed; display: none; transform: translate(-50%, -100%); padding: 6px 12px; border-radius: 8px; background: var(--panel); border: 1px solid var(--gold); color: var(--gold); font-weight: 600; pointer-events: none; }
 .tracker.complete { border-color: var(--gold); }
 .tracker.complete .eyebrow { color: var(--gold); }
+.copyright { position: absolute; left: 16px; bottom: 6px; font-size: 13px; color: var(--muted); opacity: .7; pointer-events: none; }

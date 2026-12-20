@@ -1,0 +1,27 @@
+# DevOps Quest on the shared server. Only 127.0.0.1 is published; nginx (with a login) sits in front.
+name: dq
+
+services:
+  dq-server:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    image: dq-server:latest
+    container_name: dq-server
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${DQ_PORT:-7200}:7200"
+    environment:
+      DQ_ORIGINS: ${DQ_ORIGINS:-https://quest.selimreza.cloud}
+    env_file:
+      - path: ../.env
+        required: false
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - ../data:/app/data
+    mem_limit: 512m
+    networks: [dq-net]
+
+networks:
+  dq-net:
+    name: dq-net
