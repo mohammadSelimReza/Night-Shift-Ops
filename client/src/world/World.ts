@@ -97,7 +97,7 @@ export async function createWorld(canvas: HTMLCanvasElement, store: GameStoreApi
   /** Fade out, free the current world completely, load the next one, fade in. */
   const enter = async (id: WorldId) => {
     switching = true;
-    await fade.out();
+    if (world) await fade.out();
     const from = world?.id;
     if (world) {
       world.scene.remove(body, pip.orb, ring.object, celebration.object);
