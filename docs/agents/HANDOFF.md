@@ -61,3 +61,10 @@ world (disposeScene + clearModelCache) and loads the next. Save remembers `world
 Journal (J), Esc/✕ closes dialogue. 336 tests + 4 e2e green.
 Not yet: per-guild machine names (only one guild open), other guild interiors, more SysAdmin station quests (skel, usermod, sudo,
 permissions, performance, logs) — content work.
+
+## Fixes after guild worlds (2026-12-21) — main 5b3eb64, deployed
+Boot screen + labelled world fade (no black), solid hall doorway, minimap canvases absolute, footsteps disabled
+(synthesized ones sounded bad; use recorded CC0 samples later), lantern favicon + manifest, keyboard in conversations
+(hidden xterm kept focus → blur on close; Enter/Space continue, ↑/↓ or W/S pick answers; e2e/dialogueKeys.spec.ts).
+Open question for Selim: device id / IP / platform / OS / precise location + account UID — just him, or other players?
+Nothing built for it yet (no accounts exist; one save, one machine).
