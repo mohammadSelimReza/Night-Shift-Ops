@@ -1,13 +1,12 @@
 import * as THREE from "three";
 import type { GameStoreApi } from "../store/gameStore";
 import type { MinimapSource } from "../hud/minimapSource";
-import { createAmbience, createStepCadence } from "../audio/ambience";
+import { createAmbience } from "../audio/ambience";
 import { clearModelCache } from "./assets";
 import { createCharacter, type Character } from "./character";
 import { nextCharacter, saveCharacter, savedCharacter } from "./characters";
 import { createJump } from "./jump";
 import { createKeyboard, isTyping, pickGroundPoint } from "./input";
-import { insideRect } from "./layout";
 import { createCelebration, createClickRing } from "./markers";
 import { createPip } from "./pip";
 import { createMover } from "./player";
@@ -87,7 +86,6 @@ export async function createWorld(canvas: HTMLCanvasElement, store: GameStoreApi
   const ring = createClickRing();
   const celebration = createCelebration();
   const ambience = createAmbience();
-  const cadence = createStepCadence(0.42);
   ambience.setVolume(savedVolume());
 
   let world!: WorldInstance;
@@ -207,9 +205,6 @@ export async function createWorld(canvas: HTMLCanvasElement, store: GameStoreApi
     if (!jump.airborne()) player.play(moving ? "Walking_A" : "Idle");
     player.update(dt);
     ambience.setListener(body.position.x, body.position.z);
-    if (cadence.update(dt, moving && !jump.airborne())) {
-      ambience.step(world.paved.some((r) => insideRect(body.position.x, body.position.z, r)) ? "stone" : "grass");
-    }
     world.update(dt, clock.getElapsed());
     pip.update(dt, body.position);
     ring.update(dt);
