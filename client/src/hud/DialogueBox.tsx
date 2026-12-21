@@ -15,8 +15,29 @@ export function DialogueBox({ store, d }: { store: GameStoreApi; d: DialogueStat
   const canContinue = isAnsweredCorrectly(d);
 
   useEffect(() => {
+    const focused = document.activeElement as HTMLElement | null;
+    if (focused && !focused.closest(".panel.dialogue")) focused.blur();
+  }, []);
+
+  useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if ((e.key === "Enter" || e.key === " ") && canContinue) { e.preventDefault(); store.dialogue({ type: "next" }); }
+      const key = e.key.toLowerCase();
+      if ((key === "enter" || key === " ") && canContinue) {
+        e.preventDefault();
+        store.dialogue({ type: "next" });
+        return;
+      }
+      const options = [...document.querySelectorAll<HTMLButtonElement>(".panel.dialogue .option:not(:disabled)")];
+      if (!options.length) return;
+      const step = key === "arrowdown" || key === "s" ? 1 : key === "arrowup" || key === "w" ? -1 : 0;
+      if (step) {
+        e.preventDefault();
+        const i = options.indexOf(document.activeElement as HTMLButtonElement);
+        options[(i + step + options.length) % options.length].focus();
+      } else if (key === "enter" && !options.includes(document.activeElement as HTMLButtonElement)) {
+        e.preventDefault();
+        options[0].focus();
+      }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);

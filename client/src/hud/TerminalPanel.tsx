@@ -30,6 +30,8 @@ export function TerminalPanel({ open, onClose }: { open: boolean; onClose(): voi
 
   useEffect(() => {
     if (open && !dispose.current) dispose.current = createTerminal(host.current!);
+    // A hidden terminal must not keep the keyboard, or game keys stop working.
+    if (!open && host.current?.contains(document.activeElement)) (document.activeElement as HTMLElement).blur();
   }, [open]);
 
   useEffect(() => () => dispose.current?.(), []);
