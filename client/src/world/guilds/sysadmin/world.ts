@@ -74,8 +74,8 @@ export const createSysadminWorld: WorldFactory = async ({ store }) => {
   const shell = 0.35;
   obstacles.push(
     new THREE.Box3(new THREE.Vector3(-HX - 1, 0, -HZ - 1), new THREE.Vector3(HX + 1, 3, -HZ + shell)),
-    new THREE.Box3(new THREE.Vector3(-HX - 1, 0, HZ - shell), new THREE.Vector3(-0.4, 3, HZ + 1)),
-    new THREE.Box3(new THREE.Vector3(2.4, 0, HZ - shell), new THREE.Vector3(HX + 1, 3, HZ + 1)),
+    // The doorway is not walkable: leaving is done with E at the exit door.
+    new THREE.Box3(new THREE.Vector3(-HX - 1, 0, HZ - shell), new THREE.Vector3(HX + 1, 3, HZ + 1)),
     new THREE.Box3(new THREE.Vector3(-HX - 1, 0, -HZ - 1), new THREE.Vector3(-HX + shell, 3, HZ + 1)),
     new THREE.Box3(new THREE.Vector3(HX - shell, 0, -HZ - 1), new THREE.Vector3(HX + 1, 3, HZ + 1)),
     ...npcs.map((n) => new THREE.Box3().setFromCenterAndSize(n.root.position, new THREE.Vector3(0.8, 2, 0.8))),
