@@ -16,3 +16,9 @@ button { font: inherit; color: inherit; cursor: pointer; }
   font-family: var(--font-display); font-weight: 600; pointer-events: none;
 }
 .world-fade { position: fixed; inset: 0; background: #05070c; opacity: 0; pointer-events: none; transition: opacity 350ms ease; z-index: 50; }
+.world-fade { display: grid; place-content: center; gap: 16px; text-align: center; }
+.world-fade-label { margin: 0; color: var(--gold); font-family: var(--font-display); font-size: 28px; letter-spacing: 0.06em; }
+.world-fade-bar { width: 260px; height: 6px; margin: 0 auto; border: 1px solid #6b5432; border-radius: 3px; overflow: hidden; }
+.world-fade-bar span { display: block; width: 35%; height: 100%; background: var(--gold); animation: fade-bar 1.4s ease-in-out infinite alternate; }
+@keyframes fade-bar { from { transform: translateX(-100%); } to { transform: translateX(290%); } }
+@media (prefers-reduced-motion: reduce) { .world-fade-bar span { animation: none; width: 100%; opacity: 0.5; } }

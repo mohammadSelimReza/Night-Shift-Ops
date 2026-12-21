@@ -15,6 +15,7 @@ import { applyRendererQuality, createPostFX, type PostFX } from "./postfx";
 import { loadQuality } from "./quality";
 import { cameraRelative, createRpgCamera } from "./rpgCamera";
 import { createTownWorld } from "./worlds/town";
+import { guildById } from "./guilds";
 import type { Door, WorldFactory, WorldId, WorldInstance } from "./worldTypes";
 
 /** Guild interiors are separate chunks, downloaded only when entered. */
@@ -44,12 +45,18 @@ function createPrompt() {
 function createFade() {
   const el = document.createElement("div");
   el.className = "world-fade";
+  el.innerHTML = '<p class="world-fade-label"></p><div class="world-fade-bar"><span></span></div>';
   document.body.appendChild(el);
+  const label = el.querySelector("p")!;
   const to = (opacity: number) => new Promise<void>((resolve) => {
     el.style.opacity = String(opacity);
     setTimeout(resolve, FADE_MS);
   });
-  return { out: () => to(1), in: () => to(0), dispose: () => el.remove() };
+  return {
+    out: (text: string) => { label.textContent = text; return to(1); },
+    in: () => to(0),
+    dispose: () => el.remove(),
+  };
 }
 
 /** The world the player was in last time; waits briefly for the server's first state. */
@@ -97,7 +104,7 @@ export async function createWorld(canvas: HTMLCanvasElement, store: GameStoreApi
   /** Fade out, free the current world completely, load the next one, fade in. */
   const enter = async (id: WorldId) => {
     switching = true;
-    if (world) await fade.out();
+    if (world) await fade.out(id === "town" ? "Returning to Linux Town…" : `Entering ${guildById(id)?.name ?? id}…`);
     const from = world?.id;
     if (world) {
       world.scene.remove(body, pip.orb, ring.object, celebration.object);
