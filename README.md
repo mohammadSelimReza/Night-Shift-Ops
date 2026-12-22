@@ -36,6 +36,12 @@ Layout: `shared/` types · `server/` game server · `client/` 3D world + HUD · 
 
 Assets: KayKit by Kay Lousberg (CC0) — see `client/public/assets/LICENSES.md`.
 
+<img width="1909" height="905" alt="image" src="https://github.com/user-attachments/assets/5e77d21f-9820-429f-afe9-6ce16afa6dce" />
+<img width="1920" height="916" alt="image" src="https://github.com/user-attachments/assets/fbdb4a02-478d-482d-a426-dd90402b56d8" />
+<img width="1909" height="909" alt="image" src="https://github.com/user-attachments/assets/20ca87af-bf55-46ec-b7df-d9b9cf8d7eb2" />
+<img width="1906" height="905" alt="image" src="https://github.com/user-attachments/assets/a7ca820b-b67e-4332-9af5-355f782a9a3d" />
+
+
 ## License
 
 Copyright © 2026 Selim Reza. DevOps Quest is licensed under the GNU Affero General Public License v3.0. See [LICENSE](LICENSE). Third-party assets retain their own licenses, listed in [Asset licenses](client/public/assets/LICENSES.md).
