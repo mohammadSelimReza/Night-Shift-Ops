@@ -4,6 +4,8 @@ A Torchlight-style RPG for learning DevOps. NPCs teach a concept, you solve the 
 
 Region 1, **Linux Town**, is in progress. This slice has the Town Hall quest (users & groups).
 
+[Play the live demo](https://quest.selimreza.cloud/) · [Contributing guide](CONTRIBUTING.md) · [Project roadmap](ROADMAP.md) · [Good first issues](https://github.com/mohammadSelimReza/Night-Shift-Ops/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22)
+
 ## Play
 
 ```bash
