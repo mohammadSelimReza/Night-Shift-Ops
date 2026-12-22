@@ -2,6 +2,8 @@
 
 DevOps Quest is an early-stage open-source RPG where players learn infrastructure skills through real Linux tasks. Contributions to quests, code, documentation, art, audio, accessibility and playtesting are welcome.
 
+Please follow the [Code of Conduct](CODE_OF_CONDUCT.md). For security concerns, use the private reporting instructions in the [Security Policy](SECURITY.md).
+
 ## Find something to work on
 
 - Browse [good first issues](https://github.com/mohammadSelimReza/Night-Shift-Ops/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22) for small, scoped tasks.
