@@ -36,6 +36,6 @@ Layout: `shared/` types · `server/` game server · `client/` 3D world + HUD · 
 
 Assets: KayKit by Kay Lousberg (CC0) — see `client/public/assets/LICENSES.md`.
 
-## Copyright
+## License
 
-© 2026 Selim Reza. All rights reserved. The code is public to read, but you may not copy, modify, host or reuse it without written permission. See [LICENSE](LICENSE). Third-party art keeps its own CC0 licence.
+Copyright © 2026 Selim Reza. DevOps Quest is licensed under the GNU Affero General Public License v3.0. See [LICENSE](LICENSE). Third-party assets retain their own licenses, listed in [Asset licenses](client/public/assets/LICENSES.md).
