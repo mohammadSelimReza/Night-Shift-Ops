@@ -27,6 +27,13 @@ You'll need Node.js 24 (the production image uses Node 24), npm and a running Do
 
 For client development with hot reload, run `npm run dev` and open <http://127.0.0.1:7201>. AI hints are optional. The built-in hints work without an API key. If you configure an AI provider, keep its credentials in your local `.env` file.
 
+## Troubleshooting setup
+
+- **Node version errors:** Use Node.js 24. Check with `node --version`, then run `npm ci` again after switching versions.
+- **Docker is not running:** Start your Docker engine before `npm run play`. On Windows, also check that WSL 2 integration is enabled for your distribution.
+- **Port 7200 is already in use:** Stop the process using that port, or find it with `lsof -i :7200` on macOS and Linux, then run `npm run play` again.
+- **The browser does not open:** Open <http://localhost:7200> yourself. If the page stays blank, use a browser with WebGL support and check the browser console for errors.
+
 ## Project structure
 
 | Directory | What it contains |
