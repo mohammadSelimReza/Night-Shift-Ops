@@ -38,10 +38,10 @@ Layout: `shared/` types · `server/` game server · `client/` 3D world + HUD · 
 
 Assets: KayKit by Kay Lousberg (CC0) — see `client/public/assets/LICENSES.md`.
 
-<img width="1909" height="905" alt="image" src="https://github.com/user-attachments/assets/5e77d21f-9820-429f-afe9-6ce16afa6dce" />
-<img width="1920" height="916" alt="image" src="https://github.com/user-attachments/assets/fbdb4a02-478d-482d-a426-dd90402b56d8" />
-<img width="1909" height="909" alt="image" src="https://github.com/user-attachments/assets/20ca87af-bf55-46ec-b7df-d9b9cf8d7eb2" />
-<img width="1906" height="905" alt="image" src="https://github.com/user-attachments/assets/a7ca820b-b67e-4332-9af5-355f782a9a3d" />
+<img width="1909" height="905" alt="DevOps Quest gameplay in Linux Town square at night, with the player and other characters around a glowing blue fountain and a quest panel titled New Faces in Town" src="https://github.com/user-attachments/assets/5e77d21f-9820-429f-afe9-6ce16afa6dce" />
+<img width="1920" height="916" alt="DevOps Quest gameplay outside the System Administration building at night, with the player facing its lit entrance and a quest panel titled New Faces in Town" src="https://github.com/user-attachments/assets/fbdb4a02-478d-482d-a426-dd90402b56d8" />
+<img width="1909" height="909" alt="DevOps Quest gameplay inside the town hall, with the player facing a character behind a desk and a quest panel titled New Faces in Town" src="https://github.com/user-attachments/assets/20ca87af-bf55-46ec-b7df-d9b9cf8d7eb2" />
+<img width="1906" height="905" alt="DevOps Quest loading screen showing the words Entering System Administration over a dark background" src="https://github.com/user-attachments/assets/a7ca820b-b67e-4332-9af5-355f782a9a3d" />
 
 
 ## License
