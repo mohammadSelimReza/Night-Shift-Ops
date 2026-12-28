@@ -60,7 +60,7 @@ export function createGameStore(client: GameClient): GameStoreApi {
   const quest = (id: string) => state.quests.find((q) => q.id === id);
   const progress = (id: string) => state.save.quests[id];
   const withProgress = (id: string, patch: Partial<QuestProgress>, xp = state.save.xp): SaveState =>
-    ({ xp, quests: { ...state.save.quests, [id]: { ...progress(id), ...patch } } });
+    ({ ...state.save, xp, quests: { ...state.save.quests, [id]: { ...progress(id), ...patch } } });
   const activeQuestId = () => Object.keys(state.save.quests).find((k) => progress(k).status === "active");
 
   client.subscribe((m) => {
